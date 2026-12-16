@@ -1,4 +1,4 @@
-/* Integrated Deck Lab v4. Only the deck editor uses this module. */
+/* Integrated Deck Lab v5. Only the deck editor uses this module. */
 (function(){
 'use strict';
 let ui;
@@ -41,9 +41,9 @@ $('tribe').innerHTML='<option value="">すべて</option>'+[...new Set(CARDS.fil
 $('tabs').innerHTML=['',...groups].map(g=>`<button type="button" data-tab="${g}">${g?label(g):'すべて'}</button>`).join('')+'<span class="spacer"></span><label><input id="dl-showLocked" type="checkbox" checked>未購入表示</label>';
 for(const id of ['search','tribe','cost','bpMin','bpMax','kind','sort','showLocked'])$(id).addEventListener('input',()=>{renderCatalog();$('catalog').scrollTop=0;});
 const overlay=document.getElementById('deckOverlay');
-// Compact controls keep both drop zones visible on short mobile screens.
+// Show every information section initially; users can still collapse each one.
 for(const [id,cls] of [['dl-filterToggle','dl-filters-open'],['dl-toolsToggle','dl-tools-open'],['dl-statsToggle','dl-stats-open']]){
- const b=document.getElementById(id);b.onclick=()=>{const open=overlay.classList.toggle(cls);b.setAttribute('aria-expanded',String(open));};
+ const b=document.getElementById(id);overlay.classList.add(cls);b.setAttribute('aria-expanded','true');b.onclick=()=>{const open=overlay.classList.toggle(cls);b.setAttribute('aria-expanded',String(open));};
 }
 // Pointer Events support mouse, touch and pen. Vertical touch movement scrolls;
 // horizontal movement or a short hold starts a drag. Drop actions are directional.

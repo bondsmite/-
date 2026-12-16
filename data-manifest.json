@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": "9e9e057cea7aa6e9c91f2be7e43ec9fac22158b5eb0c8b5c07f8214eef122556",
+  "revision": "460ff3a70a4aca6f229e0ebfd98d5e8675a1a2a828a192622ba66134ed116cb8",
   "files": [
     {
       "path": "effects1/allmight-effect.css",
@@ -49,13 +49,13 @@
     },
     {
       "path": "effects1/deck-lab.css",
-      "size": 28684,
-      "sha256": "e4d0c303a5f1cf16bad0301f856c2f1c0417cd0ba83db8d644223312f0750d49"
+      "size": 31275,
+      "sha256": "f208e6d8f16b988c5bbd3c77bb5962bce8a1b6dfeac0a720979a9170a242a63a"
     },
     {
       "path": "effects1/deck-lab.js",
-      "size": 18784,
-      "sha256": "2ad6e28b405db1f3b936912c2bc4d3e550bcabd44e358c3bbd19a6349528fa72"
+      "size": 18856,
+      "sha256": "e48f33b19fcb2bfe81b504edfe3c071f76362c48374967ae1a66a28493146323"
     },
     {
       "path": "effects1/doom-entry.js",
@@ -699,8 +699,8 @@
     },
     {
       "path": "index.html",
-      "size": 54150,
-      "sha256": "b2ecc1213cf16db1aa4e0a194aec1b4a0c6ab36208398216a86d20380fe5da39"
+      "size": 54191,
+      "sha256": "d39ab88e60e350f3a3ea3c36ed64344b66d79f9c349d7013bc44f08650be8633"
     },
     {
       "path": "manifest.webmanifest",
@@ -709,13 +709,13 @@
     },
     {
       "path": "online-mode-4.html",
-      "size": 52415,
-      "sha256": "d01ff5955beb470f77cc183d79e3de452ca3c75a73987e36b477409d9580e444"
+      "size": 52456,
+      "sha256": "d06ea53d854e52eaaedfcd8770d7df600447d74e5bec8355fabdc4045d4f5fba"
     },
     {
       "path": "online-mode.html",
-      "size": 52086,
-      "sha256": "61f314f47659beb91b35324d8ae0ed47cc6c0ed50f078bd506bb46becc42e0c7"
+      "size": 52127,
+      "sha256": "99dcb155d267521ea6dc0fd546afb0b3ef5bf18e818c9e67ead9294f9cc28c17"
     },
     {
       "path": "pwa/app-icon-180.png",
