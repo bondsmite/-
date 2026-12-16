@@ -273,3 +273,83 @@
 /* Avoid clipping compact BP/tribe display. Keep the rows vertically scrollable. */
 #deckOverlay .deck-bp{max-width:100%}
 @media(max-height:480px) and (orientation:landscape){#deckOverlay .decktools{gap:3px}#deckOverlay .decktools #deckNameInput{min-width:70px}#deckOverlay .decktools #deckSlotSelect{max-width:40%}#deckOverlay .deckrows{flex:1 1 0}}
+
+/* Deck Lab v4: fixed five-column catalog and directional drag-and-drop. */
+#deckOverlay .layout{height:100%;grid-template-columns:minmax(0,55fr) minmax(0,45fr);padding:6px;gap:6px;overflow:hidden}
+#deckOverlay .panel-head{flex-wrap:wrap;gap:5px;padding:6px 8px}
+#deckOverlay .dl-heading,#deckOverlay .dl-head-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+#deckOverlay .dl-heading h2{white-space:nowrap}
+#deckOverlay .dl-compact-toggle{display:none}
+#deckOverlay .catalog{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:6px;min-height:64px;align-items:start}
+#deckOverlay .catalog .tile{align-items:stretch;min-width:0}
+#deckOverlay .tile .card{width:100%;height:auto;min-height:174px;padding:7px 5px 31px;gap:4px}
+#deckOverlay .tile .card .num{font-size:25px}
+#deckOverlay .tile .card .name{font-size:14px;min-height:0;line-height:1.23;word-break:break-word}
+#deckOverlay .tile .card .meta{font-size:12px;line-height:1.2;overflow-wrap:anywhere}
+#deckOverlay .tile .card .tribe-icon{width:25px;height:25px;left:4px;bottom:3px}
+#deckOverlay .tile .add{width:100%;font-size:13px;min-height:44px;padding:5px 2px;line-height:1.2;overflow-wrap:anywhere;white-space:normal}
+#deckOverlay .mini b{padding-right:0}
+#deckOverlay .mini{font-size:13px;min-height:60px;padding:5px;white-space:normal}
+#deckOverlay .mini .sub,#deckOverlay .deckrows.full .card .deck-bp{font-size:11px;white-space:normal}
+#deckOverlay .deck-bp{white-space:normal;flex-wrap:wrap;min-width:0}
+#deckOverlay .deckrows.full .card{height:auto;min-height:150px;padding:5px 4px 25px}
+#deckOverlay .deckrows.full .card .name{font-size:13px;min-height:0;overflow-wrap:anywhere}
+#deckOverlay .deckrows.full .card .meta{font-size:11px;overflow-wrap:anywhere}
+#deckOverlay .deckrows{min-height:64px}
+#deckOverlay #deckStatus{flex:none;display:block;padding:4px 7px;font-size:12px;min-height:22px;max-height:44px;overflow:auto}
+#deckOverlay .catalog .card[data-detail],#deckOverlay .deckrows [data-detail]{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+#deckOverlay .dl-drag-source{opacity:.48!important;cursor:grabbing}
+#deckOverlay .dl-drop-ready{outline:2px dashed #a6d6ff;outline-offset:-3px}
+#deckOverlay .dl-drop-hover{outline:3px solid #f5d47e;outline-offset:-4px;background:#234c4c}
+.dl-drag-ghost{position:fixed;z-index:2147483647;pointer-events:none;transform:translate(-50%,-110%);max-width:180px;padding:12px 16px;border:2px solid #eac77b;border-radius:9px;background:#142539;color:white;font:700 15px system-ui,sans-serif;box-shadow:0 6px 20px #0008;overflow-wrap:anywhere}
+@media (max-width:1000px),(max-height:600px),(pointer:coarse){
+ #deckOverlay .layout{height:100%;padding:4px;gap:4px;grid-template-columns:minmax(0,55fr) minmax(0,45fr)}
+ #deckOverlay .left,#deckOverlay .right{height:auto;min-height:0}
+ #deckOverlay .deck-dialog,#deckOverlay #deckGroups{height:100%;min-height:0}
+ #deckOverlay .dl-compact-toggle{display:inline-flex;align-items:center;justify-content:center}
+ #deckOverlay .filters,#deckOverlay .decktools,#deckOverlay .stats{display:none}
+ #deckOverlay.dl-filters-open .filters{display:grid;max-height:50%;overflow:auto;flex:none}
+ #deckOverlay.dl-tools-open .decktools{display:flex;max-height:45%;overflow:auto}
+ #deckOverlay.dl-stats-open .stats{display:grid;max-height:42%;overflow:auto}
+ #deckOverlay .panel-head{padding:4px;gap:4px;justify-content:flex-start}
+ #deckOverlay .panel-head h2{font-size:16px}
+ #deckOverlay .dl-heading,#deckOverlay .dl-head-actions{gap:4px}
+ #deckOverlay .deck-headcount{font-size:20px}
+ #deckOverlay .deck-headcount small{font-size:12px}
+ #deckOverlay button:not(.effect-link),#deckOverlay .card[role=button]{min-height:44px}
+ #deckOverlay button:not(.effect-link){font-size:15px;padding:6px 8px;line-height:1.2}
+ #deckOverlay .tabs button{min-width:34px;padding:6px}
+ #deckOverlay input:not([type=checkbox]),#deckOverlay select{font-size:16px!important;min-height:44px;padding:5px}
+ #deckOverlay .tabs input{width:20px;height:20px}
+ #deckOverlay .filterline{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #deckOverlay .filterline label,#deckOverlay .tabs label,#deckOverlay .muted{font-size:13px}
+ #deckOverlay .searchline input{min-width:0}
+ #deckOverlay .decktools #deckSlotSelect{max-width:100%}
+ #deckOverlay .decktools #deckNameInput{min-width:100px}
+ #deckOverlay .tile .card{min-height:152px;padding:5px 3px 26px}
+ #deckOverlay .tile .card .num{font-size:24px}
+ #deckOverlay .tile .card .name{font-size:13px}
+ #deckOverlay .tile .card .meta{font-size:12px}
+ #deckOverlay .tile .card .cost{width:18px;height:18px;font-size:11px;right:3px;top:3px}
+ #deckOverlay .tile .card .tribe-icon{width:22px;height:22px}
+ #deckOverlay .tile .add{font-size:13px;padding:4px 1px;min-height:44px}
+ #deckOverlay .catalog{gap:4px;padding:4px}
+ #deckOverlay .deckrow{grid-template-columns:42px minmax(0,1fr)}
+ #deckOverlay .group,#deckOverlay .empty,#deckOverlay .mini{min-height:60px}
+ #deckOverlay .mini{font-size:12px;padding:4px 2px}
+ #deckOverlay .mini .sub,#deckOverlay .deck-bp{font-size:11px}
+ #deckOverlay .group small{font-size:12px}
+ #deckOverlay .progressline,#deckOverlay .tribe-count,#deckOverlay .detail-copy,#deckOverlay .summary dl{font-size:14px}
+ #deckOverlay h3{font-size:15px}
+ #deckOverlay .detail-body{flex-wrap:wrap}
+ #deckOverlay .detail-copy{min-width:0}
+}
+/* The existing PWA rotates portrait touch devices to virtual landscape. */
+@media(pointer:coarse) and (orientation:portrait){
+ #deckOverlay{width:100dvh;height:100dvw}
+ #deckOverlay .layout{height:100%;width:100%}
+ #deckOverlay dialog{max-width:90dvh;max-height:90dvw}
+}
+@media (max-width:600px) and (orientation:portrait) and (pointer:fine){
+ #deckOverlay .layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+}
