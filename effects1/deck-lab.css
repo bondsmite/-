@@ -354,8 +354,8 @@
  #deckOverlay .layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
 }
 
-/* Deck Lab v5: one-third catalog, two-thirds deck; taller deck cards. */
-#deckOverlay .layout{grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:minmax(0,1fr);height:100%;min-height:0}
+/* Deck Lab v6: equal-width panels, compact deck cards; keep information panels open by default. */
+#deckOverlay .layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100%;min-height:0}
 #deckOverlay .dl-compact-toggle{display:inline-flex;align-items:center;justify-content:center}
 #deckOverlay .filters,#deckOverlay .decktools,#deckOverlay .stats{display:none}
 #deckOverlay.dl-filters-open .filters{display:grid;flex:0 1 auto;min-height:0;max-height:38%;overflow:auto}
@@ -363,16 +363,7 @@
 #deckOverlay.dl-stats-open .stats{display:grid;flex:0 1 auto;min-height:0;max-height:30%;overflow:auto}
 #deckOverlay .panel-head{max-height:35%;overflow:auto;flex:0 0 auto}
 #deckOverlay .catalog,#deckOverlay .deckrows{flex:1 0 88px;min-height:88px;overscroll-behavior:contain}
-#deckOverlay .deckrows{gap:9px;padding-bottom:12px}
 #deckOverlay .deckrow{flex:0 0 auto;align-items:stretch}
-#deckOverlay .deckrows .mini,#deckOverlay .deckrows .empty,#deckOverlay .deckrows .group{min-height:144px}
-#deckOverlay .deckrows .mini{padding:9px 6px;gap:9px;font-size:15px;justify-content:center}
-#deckOverlay .deckrows .mini .sub{font-size:12px}
-#deckOverlay .deckrows.full .card{min-height:220px;height:auto;padding:10px 7px 30px}
-#deckOverlay .deckrows.full .empty,#deckOverlay .deckrows.full .group{min-height:220px}
-#deckOverlay .deckrows.full .miniwrap{display:flex}
-#deckOverlay .deckrows.full .card .name{font-size:15px}
-#deckOverlay .deckrows.full .card .meta,#deckOverlay .deckrows.full .card .deck-bp{font-size:12px}
 #deckOverlay .filterline{grid-template-columns:repeat(2,minmax(0,1fr))}
 #deckOverlay .filterline label:has(.bp-range){grid-column:1/-1}
 #deckOverlay .searchline input{min-width:0}
@@ -380,11 +371,10 @@
 #deckOverlay .tile .card .cost{width:18px;height:18px;right:2px;top:3px;font-size:11px}
 #deckOverlay .tile .card .meta{min-width:0;overflow-wrap:anywhere}
 @media (max-width:1000px),(max-height:600px),(pointer:coarse){
- #deckOverlay .layout{grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:minmax(0,1fr)}
+ #deckOverlay .layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
  #deckOverlay.dl-filters-open .filters{max-height:34%}
  #deckOverlay.dl-tools-open .decktools{max-height:21%}
  #deckOverlay.dl-stats-open .stats{max-height:24%}
- #deckOverlay .deckrows .mini{font-size:14px;padding:8px 5px}
  #deckOverlay .tile .card .num{font-size:20px}
  #deckOverlay .catalog{gap:3px;padding:3px}
  #deckOverlay .tile .card{padding-left:2px;padding-right:2px}

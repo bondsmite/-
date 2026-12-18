@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": "460ff3a70a4aca6f229e0ebfd98d5e8675a1a2a828a192622ba66134ed116cb8",
+  "revision": "350dc87fc8bfa9c97bb4efd2ce966a92519b802218d9d8d1824f8714a0214cba",
   "files": [
     {
       "path": "effects1/allmight-effect.css",
@@ -49,8 +49,8 @@
     },
     {
       "path": "effects1/deck-lab.css",
-      "size": 31275,
-      "sha256": "f208e6d8f16b988c5bbd3c77bb5962bce8a1b6dfeac0a720979a9170a242a63a"
+      "size": 30557,
+      "sha256": "deceb109d35bff9678bc1b711345125173d9040c88738e4c8edaf11bc440572f"
     },
     {
       "path": "effects1/deck-lab.js",
@@ -700,7 +700,7 @@
     {
       "path": "index.html",
       "size": 54191,
-      "sha256": "d39ab88e60e350f3a3ea3c36ed64344b66d79f9c349d7013bc44f08650be8633"
+      "sha256": "fa8db9bc0caccfdb07db7e0c57470bc421a3770fa0fd75bfcbd655b012f0148f"
     },
     {
       "path": "manifest.webmanifest",
@@ -710,12 +710,12 @@
     {
       "path": "online-mode-4.html",
       "size": 52456,
-      "sha256": "d06ea53d854e52eaaedfcd8770d7df600447d74e5bec8355fabdc4045d4f5fba"
+      "sha256": "ab84c740579027276fb940290b7a407304be9d7b9c7a024b6404dcf391388ab4"
     },
     {
       "path": "online-mode.html",
       "size": 52127,
-      "sha256": "99dcb155d267521ea6dc0fd546afb0b3ef5bf18e818c9e67ead9294f9cc28c17"
+      "sha256": "9a99335ebadfec44066b8778d08b7b7c43e093d89e0a4d7c56ebae67d3d2de39"
     },
     {
       "path": "pwa/app-icon-180.png",
