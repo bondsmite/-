@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": "d0be89e406d1f8ea64714e732907ed84c0c64d8f9077b2706ce1889e0518c3a6",
+  "revision": "d58253055476cdd824d142b72d6dded0ad1fda34e11cc75d17cad344d117cac8",
   "files": [
     {
       "path": "effects1/allmight-effect.css",
@@ -35,7 +35,7 @@
     {
       "path": "effects1/card-catalog.js",
       "size": 78293,
-      "sha256": "a4be1a8a20c73abb40963c7af46012b03343a1e3fe1a2a0db99811d91804fda2"
+      "sha256": "8e3a7fc3897513bdb27c5fd4597071a98fcbe197f229f8ab869c0ba099563b3a"
     },
     {
       "path": "effects1/conan.css",
@@ -700,7 +700,7 @@
     {
       "path": "index.html",
       "size": 54931,
-      "sha256": "d9e77785ebb753ce5a18c977d77c24ed869099fbaebd9527829fc704a5bd55f7"
+      "sha256": "4500ec49aa080eb18822f32e9eb102480786b7abd310072e5a99430ffdff6b4c"
     },
     {
       "path": "manifest.webmanifest",
@@ -710,12 +710,12 @@
     {
       "path": "online-mode-4.html",
       "size": 52993,
-      "sha256": "64fe2957e87b43b317d87bb7a021698456cdaca22f507531ddafcc1a2b19965d"
+      "sha256": "468df372d6c5a5feecee247182ed6edf4ea11a470265a1ec04507f46613ffec4"
     },
     {
       "path": "online-mode.html",
       "size": 52664,
-      "sha256": "c499d87e9d8c7c3e2273609987025cdba165e777dfe4ce4354fe15f4163f52c1"
+      "sha256": "ccc5445000fc5385acb14bc32335573492a5ac5c99b42e8f95cb63352ebbb827"
     },
     {
       "path": "pwa/app-icon-180.png",
