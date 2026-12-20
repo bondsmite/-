@@ -380,3 +380,21 @@
  #deckOverlay .tile .card{padding-left:2px;padding-right:2px}
  #deckOverlay .tile .add{word-break:break-all}
 }
+
+/* V9: left catalog only. Keep complete names on one line and size to the actual card width. */
+#deckOverlay .catalog .tile .card{min-height:184px;padding-bottom:41px}
+#deckOverlay .catalog .tile .card .num{font-size:30px;line-height:1.1}
+#deckOverlay .catalog .tile .card .name{font-size:17px;font-weight:800;line-height:1.25;min-width:0;min-height:0;white-space:nowrap;overflow-wrap:normal;word-break:normal;overflow:hidden;letter-spacing:normal}
+#deckOverlay .catalog .tile .card .meta{font-size:14px;line-height:1.2}
+#deckOverlay .catalog .tile .card .cost{width:23px;height:23px;font-size:14px;right:3px;top:3px}
+#deckOverlay .catalog .tile .card .tribe-icon{width:34px;height:34px;left:4px;bottom:4px}
+@media(max-width:1000px),(max-height:600px),(pointer:coarse){
+ #deckOverlay .catalog .tile .card{min-height:162px;padding-bottom:35px;gap:3px}
+ #deckOverlay .catalog .tile .card .num{font-size:25px}
+ #deckOverlay .catalog .tile .card .name{font-size:15px}
+ #deckOverlay .catalog .tile .card .meta{font-size:13px}
+ #deckOverlay .catalog .tile .card .cost{width:21px;height:21px;font-size:13px}
+ #deckOverlay .catalog .tile .card .tribe-icon{width:29px;height:29px;left:3px;bottom:3px}
+}
+
+#deckOverlay .catalog .tile .card .name>span{display:inline-block;white-space:nowrap;transform-origin:left center}

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": "d58253055476cdd824d142b72d6dded0ad1fda34e11cc75d17cad344d117cac8",
+  "revision": "1594c59f07183ec9080f4145eff5cbc80c90298e571d4a1bb6cdcfeb6476eda3",
   "files": [
     {
       "path": "effects1/allmight-effect.css",
@@ -34,8 +34,8 @@
     },
     {
       "path": "effects1/card-catalog.js",
-      "size": 78293,
-      "sha256": "8e3a7fc3897513bdb27c5fd4597071a98fcbe197f229f8ab869c0ba099563b3a"
+      "size": 78348,
+      "sha256": "c6b56016a0281e4140a73d2651e98e452fe243a1da60eb99525aaf9a39cd7f83"
     },
     {
       "path": "effects1/conan.css",
@@ -49,13 +49,13 @@
     },
     {
       "path": "effects1/deck-lab.css",
-      "size": 30557,
-      "sha256": "deceb109d35bff9678bc1b711345125173d9040c88738e4c8edaf11bc440572f"
+      "size": 31868,
+      "sha256": "3ac28d2f3b9960e28d42c660babc32bdb5933dcad713f3a81cadd394a09ca19b"
     },
     {
       "path": "effects1/deck-lab.js",
-      "size": 18856,
-      "sha256": "e48f33b19fcb2bfe81b504edfe3c071f76362c48374967ae1a66a28493146323"
+      "size": 19789,
+      "sha256": "6b0ec3d628d56a0c9965c8865867ea9f8be7512e117ecd98ffb7b20e5eeb237d"
     },
     {
       "path": "effects1/doom-entry.js",
@@ -74,8 +74,8 @@
     },
     {
       "path": "effects1/game-engine.js",
-      "size": 356029,
-      "sha256": "66ca5f56ab5586523558caea52a601750dd13e09b06d61b54517b07f16ca5515"
+      "size": 360805,
+      "sha256": "45d68665f4f08e4838a9bb40bcc08c4cd38a56647019d31488989337d5c04556"
     },
     {
       "path": "effects1/gas-entry.css",
@@ -169,8 +169,8 @@
     },
     {
       "path": "effects1/online-card-list.js",
-      "size": 3285,
-      "sha256": "446e0ef86d9cf7caeee07245fded5b2eaf0545a6aca944e21928897fd73808fe"
+      "size": 3422,
+      "sha256": "8e4f3af18038793c5d3b2de89b195312335a1ff79670000c83b91a0dac6bc268"
     },
     {
       "path": "effects1/reliable-audio.js",
@@ -193,9 +193,14 @@
       "sha256": "28a057ed1abd005db893b4e610e97e90569115be7c0f3afd759f1abbbf15c0ca"
     },
     {
-      "path": "effects1/satan-entry.js",
-      "size": 2704,
-      "sha256": "7444fd9e01bdca7a084a9128077b912aaf64d36c0623db29660b76916a0623dc"
+      "path": "effects1/satan-flight-v2.js",
+      "size": 1458793,
+      "sha256": "f660c35799e7277cae8d4fe74aca15b92ac09ce55c2ab9daf21dd9c6de9651ab"
+    },
+    {
+      "path": "effects1/satan-flight-v3.js",
+      "size": 1458793,
+      "sha256": "8bb05bc1af7424b052fbe95940aba298a1520deb660daaa4dd6b7b166e587f30"
     },
     {
       "path": "effects1/save-transfer.css",
@@ -234,8 +239,8 @@
     },
     {
       "path": "effects1/strategy05.js",
-      "size": 12370,
-      "sha256": "9af383bc0facfc01077d12b9610263e00e9c8757f841c1b358c680640e7e4445"
+      "size": 20223,
+      "sha256": "8cbf9ab9ad8c0203e87fcbe0bd1a99b35c243bde381aefa28313f77e60f16876"
     },
     {
       "path": "effects1/tanjiro-entry.css",
@@ -699,8 +704,8 @@
     },
     {
       "path": "index.html",
-      "size": 54931,
-      "sha256": "4500ec49aa080eb18822f32e9eb102480786b7abd310072e5a99430ffdff6b4c"
+      "size": 54939,
+      "sha256": "9e857f214b87dedbcdca21e8dbdbaeb8be2dc99eb8fdb24d3049c59d097cbfa7"
     },
     {
       "path": "manifest.webmanifest",
@@ -709,13 +714,13 @@
     },
     {
       "path": "online-mode-4.html",
-      "size": 52993,
-      "sha256": "468df372d6c5a5feecee247182ed6edf4ea11a470265a1ec04507f46613ffec4"
+      "size": 53530,
+      "sha256": "c9029641d42d1a5e3e27758922728cf3b07aefea3b91628d8f5ab18f3cb81a3a"
     },
     {
       "path": "online-mode.html",
-      "size": 52664,
-      "sha256": "ccc5445000fc5385acb14bc32335573492a5ac5c99b42e8f95cb63352ebbb827"
+      "size": 53201,
+      "sha256": "eccd77533b53680518eaccf2ebbd77e860ab0e15f2f0e4cce6f8a9b633103f52"
     },
     {
       "path": "pwa/app-icon-180.png",
@@ -749,8 +754,8 @@
     },
     {
       "path": "pwa/data-download.js",
-      "size": 5196,
-      "sha256": "36b7835b48c4b4fd98fc2fe6d00eabd296d54c29c7c3fc2414a185862a396a76"
+      "size": 5236,
+      "sha256": "b1a2889f704b54329a6ba9a7a86b31ac9775127f24233def63eba3de5984ec83"
     },
     {
       "path": "pwa/icon-180.png",

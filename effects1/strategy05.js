@@ -1,3 +1,4 @@
+// Required cards transcribed from the updated deck workbook (2026-12-09).
 const strategyCores = {
   "ドゥームお父様": [
     "球磨川禊",
@@ -124,9 +125,73 @@ const strategyCores = {
     "うちはマダラ",
     "アルセウスフォン",
     "セレブロ"
+  ],
+  "セーラームーン・霊種族破壊": [
+    "アヤシシ",
+    "スヌーピー",
+    "リボンちゃん",
+    "ジバニャン",
+    "ぐら",
+    "竈門炭治郎",
+    "セーラームーン",
+    "ティンカーベル",
+    "ソラ",
+    "バターカップ",
+    "チャク",
+    "ぐり",
+    "しずくちゃん",
+    "レム",
+    "ドラパルト",
+    "戸愚呂弟",
+    "ロクサス",
+    "サイタマ",
+    "アルセウスフォン"
+  ],
+  "メルゼナ・龍種族制圧": [
+    "ルクソード",
+    "リオレウス",
+    "メルゼナ",
+    "ソラ",
+    "ヨッシー",
+    "チャク",
+    "青眼の白龍",
+    "マガイマガド",
+    "ドラパルト",
+    "ダセット",
+    "ネルギガンテ",
+    "ジェネシスドラゴン",
+    "夜神月",
+    "ロクサス",
+    "ニューワード",
+    "サイタマ",
+    "キュリア",
+    "サラマンダーブレス"
+  ],
+  "マスターオブマスター・封鎖": [
+    "ルクソード",
+    "ネート",
+    "さくらももこ",
+    "リボンちゃん",
+    "梅喧",
+    "スパイダーマン",
+    "竈門炭治郎",
+    "キュアレモネード",
+    "関東野菜連合",
+    "チャク",
+    "成歩堂龍一",
+    "ダセット",
+    "サタン",
+    "ネク",
+    "オーマジオウ",
+    "夜神月",
+    "ゴジラ",
+    "マスターオブマスター",
+    "サイタマ",
+    "セレブロ",
+    "鬼人薬"
   ]
 };
-const [fatherDeck, captainDeck, chizukuDeck, sanoDeck, doomExodiaDeck, zomaDeck] = Object.keys(strategyCores);
+const [fatherDeck, captainDeck, chizukuDeck, sanoDeck, doomExodiaDeck, zomaDeck, spiritDeck, dragonDeck, lockdownDeck] = Object.keys(strategyCores);
 const bodyName = '封印されしエクゾディア';
 function exodiaPlan(p) {
   return [chizukuDeck, doomExodiaDeck].includes(p.strategy) &&
@@ -146,6 +211,9 @@ function buildStrategyDeck(strategy) {
     const ranked = candidates.map(c => {
       let fit = 2 + (3-c.cost)*0.6;
       if(window.DAISHUGO_OB5_CARD_NAMES.includes(c.name))fit += 5;
+      if(strategy===spiritDeck && isSpirit(c))fit+=14;
+      if(strategy===dragonDeck && c.tribe==='龍種族')fit+=14;
+      if(strategy===lockdownDeck && /破壊|引く|出せな/.test(c.effect))fit+=7;
       if (/引く|手札に加え/.test(c.effect)) fit += 2;
       if (strategy === captainDeck && c.tribe === '英種族' && c.cost <= 1) fit += 10;
       if (strategy === sanoDeck) fit += (c.bp || 0)/1300;
@@ -172,6 +240,8 @@ function openingPriority(c,p) {
   return -doomPriority(c,p);
 }
 function strategyPriority(c,p) {
+  const custom=newStrategyPriority(c,p);
+  if(custom!=null)return custom;
   const has=n=>p.hand.some(x=>x.name===n);
   if(exodiaPlan(p)){
     if(c.name==='ドクタードゥーム' && !p.doomResolved)return 45;
@@ -221,6 +291,8 @@ function replyChance(c, opponents) {
   return 1-noReply;
 }
 function strategyPlayScore(c,p,spell) {
+  const custom=newStrategyPlayScore(c,p,spell);
+  if(custom!=null)return custom;
   const name=c.name, h=p.hand, rank=fieldNumber(c);
   const parts=h.filter(x=>EXODIA_PARTS.includes(x.name)).length;
   if(exodiaPlan(p)){
@@ -260,7 +332,8 @@ function strategyPlayScore(c,p,spell) {
 const primaryCards = {
   [fatherDeck]:['ドクタードゥーム','お父様'],[captainDeck]:['キャプテン・アメリカ'],
   [chizukuDeck]:['錦木千束','井ノ上たきな'],[sanoDeck]:['佐野万次郎'],
-  [doomExodiaDeck]:['ドクタードゥーム','錦木千束'],[zomaDeck]:['大魔王ゾーマ','うちはマダラ']
+  [doomExodiaDeck]:['ドクタードゥーム','錦木千束'],[zomaDeck]:['大魔王ゾーマ','うちはマダラ'],
+  [spiritDeck]:['セーラームーン','レム'],[dragonDeck]:['メルゼナ','キュリア'],[lockdownDeck]:['マスターオブマスター']
 };
 // A public card shared by many decks is weaker evidence than a unique anchor.
 function expectedNames(op, seat) {
@@ -294,4 +367,102 @@ function notePrediction(pi,p,pool) {
   });
   return pool.filter(c=>scores.has(c.name) && !p.deck.some(x=>x.name===c.name))
     .sort((a,b)=>scores.get(b.name)-scores.get(a.name))[0]?.name;
+}
+
+// Workbook strategies are explicit heuristics; opponent estimates use public evidence only.
+function newStrategyPriority(c,p){
+ const has=n=>p.hand.some(x=>x.name===n), n=c.name;
+ if(p.strategy===spiritDeck){
+  if(n==='セーラームーン')return p.sailorMoonGranted?1:65;
+  if(n==='レム')return p.sailorMoonGranted?44:22;
+  if(n==='ジバニャン')return has('レム')?24:12;
+  if(n==='ぐら')return has('ぐり')?38:18;
+  if(n==='ぐり')return has('ぐら')?35:12;
+  if(n==='アルセウスフォン')return !p.sailorMoonGranted?48:20;
+  if(['しずくちゃん','ロクサス','戸愚呂弟'].includes(n))return p.deck.length<8?24:12;
+ }
+ if(p.strategy===dragonDeck){
+  if(n==='メルゼナ')return has('キュリア')?55:28;
+  if(n==='キュリア')return G.revolution?4:has('メルゼナ')?58:25;
+  if(n==='リオレウス')return has('メルゼナ')?12:35;
+  if(['青眼の白龍','ヨッシー'].includes(n))return G.conflict?35:18;
+  if(['ジェネシスドラゴン','ロクサス'].includes(n))return p.deck.length<8?30:14;
+ }
+ if(p.strategy===lockdownDeck){
+  if(n==='マスターオブマスター')return p.masterCost||p.masterPendingCost?0:60;
+  if(n==='ルクソード' && has('マスターオブマスター'))return 2;
+  if(['サタン','成歩堂龍一','夜神月'].includes(n))return publicComboThreat(p)?36:8;
+  if(['ネート','梅喧','キュアレモネード','スパイダーマン','ダセット'].includes(n))return 22;
+ }
+ if([spiritDeck,dragonDeck,lockdownDeck].includes(p.strategy)){
+  if(n==='チャク')return stateResetValue(p)>0?38:2;
+  if(n==='ソラ' && [...p.hand,...p.deck].some(x=>x.name==='ロクサス'))return 12;
+  if(n==='リボンちゃん')return p.deck.length>3?10:0;
+  if(n==='サイタマ')return 18;
+  return 0;
+ }
+ return null;
+}
+function publicComboThreat(p){
+ return G.players.some((o,i)=>o!==p && [...o.grave,...G.field.filter(e=>e.player===i).map(e=>e.card)].some(c=>EXODIA_PARTS.includes(c.name)||['ドクタードゥーム','錦木千束','大魔王ゾーマ'].includes(c.name)));
+}
+function stateResetValue(p){
+ const cards=p.hand.filter(c=>c.kind==='follower'&&c.number!=='L');
+ if(G.revolution)return cards.filter(c=>fieldNumber(c)>=5).length*7-cards.filter(c=>fieldNumber(c)<=2).length*7;
+ if(G.conflict)return cards.filter(c=>effectiveBP(c)<7000).length*5-cards.filter(c=>effectiveBP(c)>=10000).length*5;
+ return -12;
+}
+function newStrategyPlayScore(c,p,spell){
+ if(![spiritDeck,dragonDeck,lockdownDeck].includes(p.strategy))return null;
+ const n=c.name, other=p.hand.filter(x=>x!==c&&x.kind==='follower'), late=p.deck.length<=4;
+ const urgent=G.players.some(o=>o!==p&&o.hand.length+o.deck.length<=4), combo=publicComboThreat(p);
+ if(n==='チャク')return stateResetValue(p);
+ if(n==='ソラ'&&p.deck.some(x=>x.name==='ロクサス'))return 15;
+ if(n==='リボンちゃん')return late?-18:p.grave.some(x=>['レム','成歩堂龍一','サタン'].includes(x.name))?22:0;
+ if(n==='ルクソード')return p.hand.some(x=>x.name==='マスターオブマスター')?-65:combo?20:-12;
+ if(n==='ネク' && urgent)return -18;
+ if(p.strategy===spiritDeck){
+  if(n==='セーラームーン')return p.sailorMoonGranted?-12:55;
+  if(n==='レム')return Math.min(2,other.filter(isSpirit).length)*(p.sailorMoonGranted?20:10)+(other.some(x=>x.name==='ジバニャン')?22:0);
+  if(n==='ジバニャン'&&other.some(x=>x.name==='レム'))return -24;
+  if(n==='ぐり'&&!p.sailorMoonGranted&&other.some(x=>x.name==='ぐら')&&p.deck.some(x=>x.name==='セーラームーン'))return -28;
+  if(n==='ぐら'&&other.some(x=>x.name==='ぐり'))return p.sailorMoonGranted?18:35;
+  if(['しずくちゃん','戸愚呂弟','ロクサス'].includes(n))return late?14:-6;
+ }
+ if(p.strategy===dragonDeck){
+  if(n==='メルゼナ')return spell?.name==='キュリア'&&!G.revolution?65:G.qurioUsed?20:-32;
+  if(n==='リオレウス'&&!other.some(x=>x.name==='メルゼナ'))return 22;
+  if(n==='ジェネシスドラゴン')return p.deck.length?-16:24;
+  if(n==='ネルギガンテ')return G.field.reduce((v,e)=>v+(G.players[e.player]===p?-9:7),0);
+  if(n==='ニューワード')return other.filter(x=>fieldNumber(x)<=4).length*7;
+ }
+ if(p.strategy===lockdownDeck){
+  if(n==='マスターオブマスター')return p.masterCost||p.masterPendingCost?-20:p.deck.length>4?55:8;
+  if(n==='成歩堂龍一')return combo&&!urgent?28:-24;
+  if(n==='サタン')return combo?26:8;
+  if(n==='関東野菜連合')return G.players.some((o,i)=>o!==p&&[...o.grave,...G.field.filter(e=>e.player===i).map(e=>e.card)].some(x=>x.name==='ドクタードゥーム'))?-40:10;
+  if(n==='ダセット')return combo?24:8;
+  if(n==='スパイダーマン')return urgent?25:12;
+  if(n==='オーマジオウ')return p.evenPlayedRound===G.turn?-15:8;
+ }
+ return 0;
+}
+function strategyDiscardScore(c,p){
+ if(![spiritDeck,dragonDeck,lockdownDeck].includes(p.strategy))return null;
+ if(c.name==='ベルエンジェル')return -35;
+ if(p.strategy===spiritDeck&&c.name==='ジバニャン')return -45;
+ let v=newStrategyPriority(c,p)+(c.kind==='spell'?8:0);
+ if(c.kind==='follower'&&c.number!=='L')v+=(G.revolution?8-fieldNumber(c):fieldNumber(c))*1.5;
+ return v;
+}
+function strategyForbiddenNumbers(p,count){
+ const pi=G.players.indexOf(p), scores=Array.from({length:7},(_,i)=>({n:String(i+1),v:0}));
+ for(const o of G.players){if(o===p)continue;
+  for(const x of expectedNames(o,G.players.indexOf(o))){
+   const c=DATA.catalog.find(c=>c.name===x.name);if(!c||c.kind!=='follower'||c.number==='L')continue;
+   const slot=scores.find(s=>s.n===String(c.number));if(slot)slot.v+=x.hand*([4,5,7].includes(Number(c.number))?2:1);
+  }
+ }
+ for(const c of p.hand){const slot=scores.find(s=>s.n===currentNumberLabel(c));if(slot)slot.v-=3;}
+ return scores.sort((a,b)=>b.v-a.v).slice(0,count).map(s=>s.n);
 }
