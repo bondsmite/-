@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": "1594c59f07183ec9080f4145eff5cbc80c90298e571d4a1bb6cdcfeb6476eda3",
+  "revision": "da562159bc222236134077564d0c255bd8e4367e38b9f752c3ebd1b9eed5aa81",
   "files": [
     {
       "path": "effects1/allmight-effect.css",
@@ -54,8 +54,8 @@
     },
     {
       "path": "effects1/deck-lab.js",
-      "size": 19789,
-      "sha256": "6b0ec3d628d56a0c9965c8865867ea9f8be7512e117ecd98ffb7b20e5eeb237d"
+      "size": 20454,
+      "sha256": "7fad472621aef96f32d6f451979a28600f6fce251d35d20c7047870c486b0afb"
     },
     {
       "path": "effects1/doom-entry.js",
@@ -74,8 +74,8 @@
     },
     {
       "path": "effects1/game-engine.js",
-      "size": 360805,
-      "sha256": "45d68665f4f08e4838a9bb40bcc08c4cd38a56647019d31488989337d5c04556"
+      "size": 366567,
+      "sha256": "981bba676e93330f47306c79fcee34923c5c8e99cf3fe26041a18508480e4a62"
     },
     {
       "path": "effects1/gas-entry.css",
@@ -148,6 +148,16 @@
       "sha256": "6944cb597f1a70a2bd4241b8b30e03f7837bf3995774afc6d6d1480893458ad9"
     },
     {
+      "path": "effects1/magneto-entry.css",
+      "size": 3974,
+      "sha256": "eaccc1ce2ddd1aa0c28d90b5d247c72cef023ce8a603a79ee80f9d0e1aca459b"
+    },
+    {
+      "path": "effects1/magneto-entry.js",
+      "size": 7696,
+      "sha256": "1e3aba9e513842af8cd2c72bb5bb5d79323d4d17dbba84476a2bd8010bdaa887"
+    },
+    {
       "path": "effects1/naruhodo-effect.css",
       "size": 633,
       "sha256": "7799cca9599a1c545a345d4d397dce8345747a95cd0e8104a2f4c05a48a1c45c"
@@ -159,8 +169,8 @@
     },
     {
       "path": "effects1/online-adapter.js",
-      "size": 25550,
-      "sha256": "39ce6f37ede167723d8a081d2488d2f9b569d87ce49246aaabea73d1e7b014be"
+      "size": 25753,
+      "sha256": "ef4168ab7bbe76e361590270c145d9dede142ce5aa50f3b5c865a76d1f6a9ac0"
     },
     {
       "path": "effects1/online-animations.js",
@@ -704,8 +714,8 @@
     },
     {
       "path": "index.html",
-      "size": 54939,
-      "sha256": "9e857f214b87dedbcdca21e8dbdbaeb8be2dc99eb8fdb24d3049c59d097cbfa7"
+      "size": 55079,
+      "sha256": "0c98294b026891bdf154ed39780b88bcaf0abbd8bcb48f70b21b3a1b0749e7d6"
     },
     {
       "path": "manifest.webmanifest",
@@ -714,13 +724,13 @@
     },
     {
       "path": "online-mode-4.html",
-      "size": 53530,
-      "sha256": "c9029641d42d1a5e3e27758922728cf3b07aefea3b91628d8f5ab18f3cb81a3a"
+      "size": 53664,
+      "sha256": "cf5df1bf4dfc1753e85238fcd4d9ddd90f4945efc4672e0f4441b7572a4bcb59"
     },
     {
       "path": "online-mode.html",
-      "size": 53201,
-      "sha256": "eccd77533b53680518eaccf2ebbd77e860ab0e15f2f0e4cce6f8a9b633103f52"
+      "size": 53335,
+      "sha256": "f4a982c771a0d067b8381b5d966cedf479e1f6bfba5dea9aea4dcd73f3bc4d0c"
     },
     {
       "path": "pwa/app-icon-180.png",

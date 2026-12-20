@@ -407,7 +407,7 @@
     return (
       (resolving && host) ||
       (b.resultPresentation?.active && b.resultPresentation.driver===seat) ||
-      (b.pendingShikiEntry ? b.pendingShikiEntry.driver === seat : b.pendingConanEntry ? b.pendingConanEntry.driver === seat : b.pendingLemonChains ? b.pendingLemonChains.driver === seat : b.pendingHomuraRewind ? b.pendingHomuraRewind.driver === seat : b.pendingExcelChoice ? b.pendingExcelChoice.owner === seat : b.current === seat) ||
+      (b.pendingMagnetoEntry ? b.pendingMagnetoEntry.driver === seat : b.pendingShikiEntry ? b.pendingShikiEntry.driver === seat : b.pendingConanEntry ? b.pendingConanEntry.driver === seat : b.pendingLemonChains ? b.pendingLemonChains.driver === seat : b.pendingHomuraRewind ? b.pendingHomuraRewind.driver === seat : b.pendingExcelChoice ? b.pendingExcelChoice.owner === seat : b.current === seat) ||
       (host && !b.players[b.pendingExcelChoice?.owner ?? b.current].human)
     );
   }
@@ -663,6 +663,7 @@
   }
   function leaveLocal() {
     clearSpellAnnouncement();
+    clearMagnetoEntry();
     clearShikiScene();
     resetMatchOutcome();
     window.stopHulkEntry?.();
@@ -717,6 +718,7 @@
     status("ルームから退出しました。");
   }
   window.DAISHUGO_ONLINE_ADAPTER = {
+    hasCommittedMagnetoEntry(id){return !busy && !!base && JSON.parse(base.state).pendingMagnetoEntry?.id===id;},
     hasCommittedSpellAnnouncement(id){return !busy && !!base && JSON.parse(base.state).pendingSpellAnnouncement?.id===id;},
     changed,
     confirmChoice,
