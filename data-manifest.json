@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": "fab8a03d797f374d4353dab56f2b9ea9757c5782f7e911079fc77bf4ad20cb9d",
+  "revision": "7b9029a57b68fe9fb8152d820e9674c5fb18c02e16b8ff21ffd7af6c9fcef4d7",
   "files": [
     {
       "path": "effects1/allmight-effect.css",
@@ -104,8 +104,8 @@
     },
     {
       "path": "effects1/game-engine.js",
-      "size": 406444,
-      "sha256": "7b48e873a59440ef32908e0bf02fc51ba8136d80cd007ba8601d86ab894ff4a9"
+      "size": 409764,
+      "sha256": "8f76c9c7f6652b69bd7baf5fb250faf17cff8ba0350d22deaadd943613a3d17a"
     },
     {
       "path": "effects1/gas-entry.css",
@@ -126,6 +126,16 @@
       "path": "effects1/grimnir-entry.js",
       "size": 8438,
       "sha256": "94713854c0a94560a2009cb607378ce29e19b8bdee2a4eba8d49789fbf12000d"
+    },
+    {
+      "path": "effects1/hachiware-entry.css",
+      "size": 517,
+      "sha256": "1dcf539d3d597cbbcfbe358d6cc0eb788efc5bdaba938e6a2f9a4922983258de"
+    },
+    {
+      "path": "effects1/hachiware-entry.js",
+      "size": 1939,
+      "sha256": "5a906701ba3c8fed25b51852cf53ea174778e49ad4c2c422cf82292597ca1ef0"
     },
     {
       "path": "effects1/hand-scroll.js",
@@ -229,8 +239,8 @@
     },
     {
       "path": "effects1/online-adapter.js",
-      "size": 27220,
-      "sha256": "a312a0d47e8ab016e61bb3085b6eea211a30ebbf3645dbf18d6f59c1454d17e2"
+      "size": 27433,
+      "sha256": "9ea20c88427762afbd8865bfa410259d0ffd3effd767ac379b0253a31c2bdc9c"
     },
     {
       "path": "effects1/online-animations.js",
@@ -254,8 +264,8 @@
     },
     {
       "path": "effects1/reliable-audio.js",
-      "size": 9507,
-      "sha256": "901e73857ceaa5028213d10e3744a43fd43d77dbe42440f0b5c77a51cff4f3c7"
+      "size": 9529,
+      "sha256": "643684c87524df209cd3a692be7f01b7213a42e8ebcdd9d5e6d69bd4a768c6a5"
     },
     {
       "path": "effects1/sailor-details.js",
@@ -598,6 +608,16 @@
       "sha256": "bc63814d0b315809b925a2af459e5f006ddebda34fdfc4cbaf7fae2445bb2866"
     },
     {
+      "path": "effects4/hachiware-entry.m4a",
+      "size": 39832,
+      "sha256": "ba3b0a463d118cda5b953e433b9025242ab43e826934b2f5fa6d0071dfc5c302"
+    },
+    {
+      "path": "effects4/hachiware-entry.webp",
+      "size": 15218,
+      "sha256": "d80c5d11ad1cee348289bcf12a436cecae7b81f0f37071d864c6f38322e7588d"
+    },
+    {
       "path": "effects4/hinokami-fire.jpg",
       "size": 226977,
       "sha256": "6d23677f4c1c099a91fcd16d6b6d9dd494dbf5d60df00a8e61b4861c6c6f79e2"
@@ -869,8 +889,8 @@
     },
     {
       "path": "index.html",
-      "size": 56681,
-      "sha256": "98bbd99b977678aae0935462efcae4c4f9e85320d80a8d8fb8a195d4ba39105c"
+      "size": 56909,
+      "sha256": "39494825fbe4c6b5e7c40eb467d1c89d1deb20334f7cd60b78b64b4b5e2cbdd3"
     },
     {
       "path": "manifest.webmanifest",
@@ -879,13 +899,13 @@
     },
     {
       "path": "online-mode-4.html",
-      "size": 54758,
-      "sha256": "5026cd1f15d12548a463a1a1806f4606cf36bc311ed67e9a08651c495160c51c"
+      "size": 54988,
+      "sha256": "d6c7925966cc332a7f5f496410e76602e703376d33ad2745c8c667c33000b247"
     },
     {
       "path": "online-mode.html",
-      "size": 54429,
-      "sha256": "c029030a029ce7625e82b4f1de55f3b0cd910e3b8f03bda372ddb634fa23ce5c"
+      "size": 54659,
+      "sha256": "2ea154f12317efd1a4f086eb766717c84e938be1c1f9b9e2a06e808a55ab2c45"
     },
     {
       "path": "pwa/app-icon-180.png",
