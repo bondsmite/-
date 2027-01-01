@@ -29,6 +29,7 @@ function queueSpellAnnouncement(actor, card, spell, route, effectPlay = false) {
     id: String(G.matchId) + ':spell:' + G.spellAnnouncementSerial,
     matchId: G.matchId, actor, driver: activeHumanSeat(), route, effectPlay,
     followerId: card.id, spellId: spell.id,
+    reservedFollowerCost: card.name==='戸愚呂弟'?effectiveCost(card,G.players[actor]):null,
     card: {...card}, spell: {...spell}, playerName: G.players[actor].name,
   };
   locked = true;
@@ -89,7 +90,7 @@ function resumeSpellAnnouncement(id) {
   if (!q || q.id !== id) return;
   delete G.pendingSpellAnnouncement;
   G.lastSpellAnnouncement = {...q, completedAt: Date.now()};
-  G.spellAnnouncementPermit = {actor: q.actor, followerId: q.followerId, spellId: q.spellId};
+  G.spellAnnouncementPermit = {actor: q.actor, followerId: q.followerId, spellId: q.spellId, reservedFollowerCost:q.reservedFollowerCost};
   locked = false;
   G.actionLocked = false;
   document.getElementById('spellUseNotice')?.remove();

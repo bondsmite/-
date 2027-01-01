@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": "a069dd7636fad5640536aaa5e9821f63680317075d7a62f2ef9f8da1f92d5a71",
+  "revision": "06fc23c67cd028ba4422db3d6ad1b1b1937a11f96f9f5e5c3570153a1433cdd0",
   "files": [
     {
       "path": "effects1/allmight-effect.css",
@@ -44,8 +44,8 @@
     },
     {
       "path": "effects1/card-catalog.js",
-      "size": 78814,
-      "sha256": "4cfc34bb448ad9cb06d2eead7106bb6f05d3038f977d245fda4e70df8ed245ae"
+      "size": 81527,
+      "sha256": "13eed62597822288f26a2099bbe067a5da0737efe5914dcb7ed2923f158a169a"
     },
     {
       "path": "effects1/conan.css",
@@ -59,13 +59,13 @@
     },
     {
       "path": "effects1/deck-lab.css",
-      "size": 31868,
-      "sha256": "3ac28d2f3b9960e28d42c660babc32bdb5933dcad713f3a81cadd394a09ca19b"
+      "size": 32000,
+      "sha256": "1e40829716855224cc63cad849d3c6ee9cd5a9df0783e64fe1f14ae96dd2de91"
     },
     {
       "path": "effects1/deck-lab.js",
-      "size": 20454,
-      "sha256": "7fad472621aef96f32d6f451979a28600f6fce251d35d20c7047870c486b0afb"
+      "size": 20456,
+      "sha256": "c9d1df1cc0cfdc0523c93063650e9cb12537042ed1af3432c3d38a6536ae03e4"
     },
     {
       "path": "effects1/doom-entry.js",
@@ -94,8 +94,8 @@
     },
     {
       "path": "effects1/game-engine.js",
-      "size": 386873,
-      "sha256": "da8701614d3669c0c4aace48221d932071be8c6decae851c1843cf36d7ef4ba4"
+      "size": 397514,
+      "sha256": "41afebd0b8c939e085cf622ffb7eaaa350a7ff0877435539ee85e97610bfc23f"
     },
     {
       "path": "effects1/gas-entry.css",
@@ -219,8 +219,8 @@
     },
     {
       "path": "effects1/online-card-list.js",
-      "size": 3422,
-      "sha256": "8e4f3af18038793c5d3b2de89b195312335a1ff79670000c83b91a0dac6bc268"
+      "size": 3814,
+      "sha256": "3880690d7a5a5e04bfc70ac9ee5bb29578a98154ae03e3973a2c0fbc8a0369fd"
     },
     {
       "path": "effects1/panther-entry.css",
@@ -274,8 +274,8 @@
     },
     {
       "path": "effects1/shop-catalog.js",
-      "size": 1098,
-      "sha256": "f02175c1402415b22e7a28ab8c032631c820e06b262291cbecf47774b8c7cd44"
+      "size": 1317,
+      "sha256": "a3e579dc0822eb8aabdc15a92c9a77987ce8f0992abf6459ed916ba9ad178bb8"
     },
     {
       "path": "effects1/shop.css",
@@ -289,8 +289,8 @@
     },
     {
       "path": "effects1/spell-presentation.js",
-      "size": 5575,
-      "sha256": "f39f3053b3a90768b13a90d436e18c3ca40ac3729628b90a25b515791554986e"
+      "size": 5716,
+      "sha256": "f68bf91f0b62eb1f867760c4ab58d2e4c1b6f7f1a7cf9d3cdb9e3388e34946e8"
     },
     {
       "path": "effects1/spiderman-entry.js",
@@ -829,8 +829,8 @@
     },
     {
       "path": "index.html",
-      "size": 56307,
-      "sha256": "c884c8517fcf6ce7dc15c62f2bb4ff4f982f161f2a6053c0d701a4e3a00b6539"
+      "size": 56383,
+      "sha256": "b51f5e50e30857743a92c8b5e4c1d01f0a9289043aaa2268ec3538d732a1d51a"
     },
     {
       "path": "manifest.webmanifest",
@@ -839,13 +839,13 @@
     },
     {
       "path": "online-mode-4.html",
-      "size": 54381,
-      "sha256": "70500bd05569a00a9129676642230cfa5d6b2d0badaaa0ee7b33aaf971efbcb3"
+      "size": 54457,
+      "sha256": "223fc8511a8ad9f1e732578771ac8f952a370e4fe79b10d49fa39332db41b55f"
     },
     {
       "path": "online-mode.html",
-      "size": 54052,
-      "sha256": "6d7688451fb8127d9ae5228947677771aa1634e9f9e94d5b819d99eb498d1659"
+      "size": 54128,
+      "sha256": "5af09020fbc32dfd655d5d6ab8ab952a3b2365cb7106b3d1043db1e7eb01e828"
     },
     {
       "path": "pwa/app-icon-180.png",

@@ -24,3 +24,6 @@ window.DAISHUGO_ONLINE_CARD_NAMES.push("ブルースバナー","アイアンマ�
 
 // 2026-12-20: newly implemented regular cards.
 window.DAISHUGO_ONLINE_CARD_NAMES.push("シナモン","後藤ひとり","20世紀博");
+
+// 2027-01-01: Excel card additions, including shop cards.
+window.DAISHUGO_ONLINE_CARD_NAMES.push("アルシュベルド","ハク","カンナ","ジンオウガ","ガチャピン","ゴン","ガイアデルム","イヴェルカーナ","グエル・ジェターク","エンダードラゴン","ミラボレアス","ましろ","浄化の玉","エアリス","ハチワレ","グリームニル");
