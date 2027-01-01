@@ -9,13 +9,51 @@ async function writeMeta(name,value){await(await caches.open(META)).put(key(name
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 let downloading=null;
-async function download(send){
- const response=await fetch(new URL('data-manifest.json',BASE),{cache:'no-store'});
+// GitHub Pages/CDNs may serve old asset bytes just after a release. Keep
+// SHA-256 validation and retry using an immutable content-specific URL.
+async function readRemoteManifest(retry=0){
+ const url=new URL('data-manifest.json',BASE);
+ if(retry)url.searchParams.set('daishugo_manifest',Date.now()+'-'+retry);
+ const response=await fetch(url,{cache:'no-store'});
  if(!response.ok)throw Error('データ一覧を取得できませんでした。');
  const manifest=await response.json();
  if(manifest.schema!==1||!Array.isArray(manifest.files)||!manifest.files.length)throw Error('データ一覧の形式が不正です。');
  const seen=new Set();
  for(const f of manifest.files){const url=new URL(f.path,BASE);if(url.origin!==BASE.origin||!url.pathname.startsWith(BASE.pathname)||url.search||url.hash||seen.has(url.pathname)||!/^([a-f0-9]{64})$/.test(f.sha256)||!Number.isSafeInteger(f.size)||f.size<0)throw Error('データ一覧を確認してください。');seen.add(url.pathname);}
+ return manifest;
+}
+async function fetchVerifiedAsset(f){
+ for(let attempt=0;attempt<3;attempt++){
+  const url=new URL(f.path,BASE);
+  if(attempt){url.searchParams.set('daishugo_sha256',f.sha256);if(attempt===2)url.searchParams.set('retry',Date.now().toString());}
+  const r=await fetch(url,{cache:'no-store'});
+  if(!r.ok||r.type==='opaque'){if(r.status===404&&attempt<2)continue;const e=Error(f.path+' を取得できませんでした（HTTP '+r.status+'）。公開先のファイルを確認してください。');e.assetMismatch=true;throw e;}
+  const bytes=await r.arrayBuffer();
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+  if(bytes.byteLength!==f.size||hash!==f.sha256)continue;
+  const headers=new Headers(r.headers);headers.delete('content-encoding');headers.delete('content-length');
+  return new Response(bytes,{status:200,headers});
+ }
+ const e=Error(f.path+' の内容がデータ一覧と一致しません。公開先のファイルとdata-manifest.jsonを同じ版にそろえてください。');
+ e.assetMismatch=true;throw e;
+}
+async function download(send){
+ let manifest=await readRemoteManifest();
+ for(let releaseAttempt=0;releaseAttempt<3;releaseAttempt++){
+  try{return await downloadRelease(manifest,send);}
+  catch(e){
+   if(!e.assetMismatch||releaseAttempt===2)throw e;
+   // The manifest itself may have changed mid-transfer. Re-read it and
+   // reuse already verified blobs; do not switch the active release yet.
+   let next;
+   try{next=await readRemoteManifest(releaseAttempt+1);}catch{throw e;}
+   if(next.revision===manifest.revision)throw e;
+   send({type:'refreshing',revision:next.revision});
+   manifest=next;
+  }
+ }
+}
+async function downloadRelease(manifest,send){
  const cache=await caches.open(DATA),total=manifest.files.reduce((n,f)=>n+f.size,0);
  let done=0,downloaded=0,reused=0;
  for(const f of manifest.files){
@@ -23,13 +61,8 @@ async function download(send){
   if(await cache.match(requestKey)){reused++;done+=f.size;}
   else{
    send({type:'progress',done,total,file:f.path,downloaded,reused});
-   const r=await fetch(new URL(f.path,BASE),{cache:'no-store'});
-   if(!r.ok||r.type==='opaque')throw Error(f.path+' を取得できませんでした。');
-   const bytes=await r.arrayBuffer();
-   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
-   if(bytes.byteLength!==f.size||hash!==f.sha256)throw Error('更新中のデータを検出しました。少し待って再試行してください。');
-   const headers=new Headers(r.headers);headers.delete('content-encoding');headers.delete('content-length');
-   await cache.put(requestKey,new Response(bytes,{status:200,headers}));done+=f.size;downloaded++;
+   const verified=await fetchVerifiedAsset(f);
+   await cache.put(requestKey,verified);done+=f.size;downloaded++;
   }
   send({type:'progress',done,total,file:f.path,downloaded,reused});
  }

@@ -3,7 +3,7 @@
  const menu=document.querySelector('.lobby');if(!menu)return;
  const button=document.createElement('button');button.type='button';button.className='pwa-install-btn';button.id='gameDataBtn';button.textContent='ゲームデータのダウンロード・更新';menu.append(button);
  const dialog=document.createElement('dialog');dialog.className='pwa-dialog';dialog.id='gameDataDialog';
- dialog.innerHTML='<h2>大集合 ゲームデータ</h2><p>初回は画像・音声を含むゲームデータをまとめて保存します。次回からは追加・変更されたファイルだけを取得します。</p><p>初回は約60MBです。オンライン対戦には通信接続が必要です。</p><progress id="gameDataProgress" max="100" value="0" style="width:100%"></progress><p id="gameDataStatus" role="status" aria-live="polite"></p><button id="gameDataStart" type="button" class="primary">ダウンロード・更新を開始</button><button id="gameDataApply" type="button" hidden>更新を反映して開き直す</button><button id="gameDataClose" type="button">閉じる</button>';
+ dialog.innerHTML='<h2>大集合 ゲームデータ</h2><p>初回は画像・音声を含むゲームデータをまとめて保存します。次回からは追加・変更されたファイルだけを取得します。</p><p>初回は約100MBです。オンライン対戦には通信接続が必要です。</p><progress id="gameDataProgress" max="100" value="0" style="width:100%"></progress><p id="gameDataStatus" role="status" aria-live="polite"></p><button id="gameDataStart" type="button" class="primary">ダウンロード・更新を開始</button><button id="gameDataApply" type="button" hidden>更新を反映して開き直す</button><button id="gameDataClose" type="button">閉じる</button>';
  document.body.append(dialog);const el=id=>document.getElementById(id),status=t=>el('gameDataStatus').textContent=t;
  let busy=false,worker;
  const inBattle=()=>document.getElementById('mainMenu')?.hidden||document.getElementById('onlineModeShell')?.classList.contains('open');
@@ -26,9 +26,10 @@
   busy=true;open();el('gameDataStart').disabled=true;el('gameDataClose').disabled=true;el('gameDataApply').hidden=true;status('ゲームデータを確認しています…');
   const finish=()=>{busy=false;el('gameDataStart').disabled=false;el('gameDataClose').disabled=false;};
   try{worker=await getWorker();request('DOWNLOAD',m=>{
+   if(m.type==='refreshing'){status('新しいデータ一覧に切り替えて自動で再取得しています…');}
    if(m.type==='progress'){el('gameDataProgress').value=m.total?100*m.done/m.total:0;status(`${(m.done/1048576).toFixed(1)} / ${(m.total/1048576).toFixed(1)} MB　取得 ${m.downloaded}件・保存済み ${m.reused}件`);}
    if(m.type==='done'){finish();el('gameDataProgress').value=100;status(m.changed?`準備完了。${m.downloaded}ファイルを取得しました。「更新を反映して開き直す」を押してください。`:'データは取得済みです。古い画面が残る場合は「更新を反映して開き直す」を押してください。');el('gameDataApply').hidden=false;}
-   if(m.type==='error'){finish();status(m.message+' 取得済みデータを利用して再開できます。');}
+   if(m.type==='error'){finish();status(m.message+' 保存済みのゲームデータは維持されています。再試行時は取得済みファイルを再利用します。');}
   });}catch(e){finish();status(e.message);}
  }
  el('gameDataStart').onclick=start;el('gameDataApply').onclick=()=>{if(inBattle()){status('メニューに戻ってから反映してください。');return;}location.reload();};

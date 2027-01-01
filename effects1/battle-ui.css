@@ -81,3 +81,19 @@ html{min-height:100%;width:100%;}body{width:100%;min-height:100dvh;max-width:non
 #battleLayout .hand-play-actions #playBtn,#battleLayout .hand-play-actions #passBtn{min-height:64px;font-size:19px;font-weight:700;padding:16px 12px;border-radius:10px;}
 .auto-sort-option{display:flex;gap:10px;align-items:center;padding:16px 4px;line-height:1.5;}.auto-sort-option input{width:22px;height:22px;flex-shrink:0;}
 @media(max-width:620px){#battleLayout .hand-area{grid-template-columns:minmax(0,1fr) 126px;}#battleLayout .hand-play-actions #playBtn,#battleLayout .hand-play-actions #passBtn{min-height:60px;font-size:18px;}#battleHeader{margin:0;}#battleLayout{padding:6px;}}
+
+/* Banner -> Hulk: hand-owner-only morph. No full-screen/shared scene. */
+#hand > .card.banner-gamma-active{z-index:39!important;filter:none!important;opacity:1!important}
+#hand > .card .banner-gamma-morph{position:absolute;inset:0;z-index:50;pointer-events:none;overflow:hidden;border-radius:inherit;isolation:isolate;--gamma-length:2200ms}
+.banner-gamma-old{position:absolute;inset:0;display:flex;flex-direction:column;gap:4px;padding:7px 7px 27px;background:linear-gradient(155deg,#fff,#dfe5eb);color:#17202a;clip-path:inset(0);animation:bannerGammaOld var(--gamma-length) var(--gamma-elapsed,0ms) linear both}
+.banner-gamma-rays,.banner-gamma-core,.banner-gamma-particles{position:absolute;inset:-50%;pointer-events:none;mix-blend-mode:screen}
+.banner-gamma-rays{background:repeating-conic-gradient(from 15deg at 50% 50%,#72ff5800 0deg 14deg,#8cff61aa 16deg 18deg,#b8ff8800 21deg 37deg);animation:bannerGammaRays var(--gamma-length) var(--gamma-elapsed,0ms) ease-in-out both}
+.banner-gamma-core{inset:0;background:radial-gradient(ellipse at 50% 55%,#daffbb 0%,#88ff45b8 13%,#30e74266 45%,#16a31800 75%);animation:bannerGammaCore var(--gamma-length) var(--gamma-elapsed,0ms) ease-in-out both}
+.banner-gamma-particles{inset:0;background:repeating-linear-gradient(115deg,transparent 0 18%,#d4ff8dbb 19% 20%,transparent 21% 36%);animation:bannerGammaParticles var(--gamma-length) var(--gamma-elapsed,0ms) ease-out both}
+@keyframes bannerGammaOld{0%,20%{opacity:1;filter:none;clip-path:inset(0)}40%{opacity:1;filter:brightness(1.4) saturate(2);clip-path:inset(0 0 18% 0)}76%,100%{opacity:0;filter:brightness(1.7);clip-path:inset(0 0 100% 0)}}
+@keyframes bannerGammaRays{0%{opacity:0;transform:rotate(0) scale(.5)}28%{opacity:.9}60%{opacity:.8;transform:rotate(135deg) scale(1.25)}100%{opacity:0;transform:rotate(222deg) scale(1.55)}}
+@keyframes bannerGammaCore{0%{opacity:0;transform:scale(.6)}43%{opacity:.88;transform:scale(1.12)}72%{opacity:.32}100%{opacity:0;transform:scale(1.6)}}
+@keyframes bannerGammaParticles{0%{opacity:0;transform:translate(-36%,32%)}40%{opacity:.64}100%{opacity:0;transform:translate(36%,-32%)}}
+@media(prefers-reduced-motion:reduce){.banner-gamma-rays,.banner-gamma-particles{display:none}.banner-gamma-old{animation-name:bannerGammaStill}.banner-gamma-core{animation-name:bannerGammaStillCore}}
+@keyframes bannerGammaStill{0%,25%{opacity:1}100%{opacity:0}}
+@keyframes bannerGammaStillCore{0%,100%{opacity:0}45%{opacity:.5}}

@@ -867,6 +867,9 @@ function fieldNumberWithoutExpo(c) {
  if(override && override.priority>=0)return Math.max(1,Math.min(7,Number(override.value)));
  const entry=G.field.find(x=>x.card.id===c.id), owner=G.players.findIndex(p=>p.hand.some(x=>x.id===c.id));
  const seat=owner>=0?owner:entry?.player;
+ // Arkveld's continuous condition is checked in the actual hand/field zone,
+ // not applied as a permanent number modifier. Its printed number stays 1.
+ if(c.name==='アルシュベルド'&&seat!=null&&seat>=0&&arkveldFanfareReady(G.players[seat]))return 7;
  if(c.name==='仮面ライダーダブル' && entry)return 6;
  if(c.name==='しずくちゃん' && G.field.some(e=>e.card.id!==c.id && isSpirit(e.card)))return 7;
  n+=libraBonus(c,'number');
@@ -953,7 +956,7 @@ function canPlayBase(c, p, candidateTop=null) {
   return false;
 }
 function render() {
-  if(!G){clearMagnetoEntry();clearInfinityEntry(false);clearPantherEntry(false);clearBocchiEntry(false);clearFrierenEntry();clearMarvelEntry();clearFatalisEntry();clearGrimnirEntry();clearHachiwareEntry();clearMashiroEntry();clearPortraitEntry();}
+  if(!G){resetBannerGammaPresentation();clearMagnetoEntry();clearInfinityEntry(false);clearPantherEntry(false);clearBocchiEntry(false);clearFrierenEntry();clearMarvelEntry();clearFatalisEntry();clearGrimnirEntry();clearHachiwareEntry();clearMashiroEntry();clearPortraitEntry();}
   syncShikiPresentation();
   syncLibraPresentation();
   if(G?.winner)doomReview();
@@ -1004,6 +1007,7 @@ function render() {
   document.getElementById("hand").innerHTML = handView
     .map((c) => cardHtml(c, true))
     .join("");
+  syncBannerGammaPresentation();
   let previewCard =
     p.hand.find((c) => c.id === previewHandId) ||
     p.hand.find((c) => c.id === selected) ||
@@ -3983,7 +3987,7 @@ function doPlay(pi, idx, spellId = null, effectPlay = false) {
       "が「" +
       c.name +
       "」（数字 " +
-      c.number +
+      (c.name==='アルシュベルド'?currentNumberLabel(c):c.number) +
       " / BP " +
       c.bp +
       " / コスト" +
@@ -7797,6 +7801,9 @@ function modifierDetails(c){
  const override=activeNumberChange(c);
  if(override)add(override.source||'数字変更効果','数字を'+currentNumberLabel(c)+'に変更（優先度 '+override.priority+'）');
  else if(c.kind==='follower'&&c.number!=='L'){
+  if(c.name==='アルシュベルド'&&G.players[owner]&&
+     (G.players[owner].hand.some(x=>x.id===c.id)||G.field.some(x=>x.card.id===c.id))&&arkveldFanfareReady(G.players[owner]))
+    add(c.name,'墓地の元数字1〜7の龍種族が揃ったため数字7・ファンファーレ：場を流す');
   if(powerStoneActive(c))add('パワーストーン','数字7・BP +10000');
   if(c.zomaBonus)add('大魔王ゾーマ','数字 '+(c.zomaBonus>0?'+':'')+c.zomaBonus);
   if(G.makimaActive&&['英種族','魔種族'].includes(c.tribe))add('マキマ',c.tribe==='英種族'?'数字 +2':'数字 -2');
@@ -8110,10 +8117,59 @@ function resolveBannerFlow(){
     if(!name)continue;
     const target=DATA.catalog.find(c=>c.name===name);
     const card={...target,id:old.id,originHistory:[...(old.originHistory||[])]};
-    if(name==='ハルク')card.bannerHulk=true;
+    if(name==='ハルク'){
+      card.bannerHulk=true;
+      // The shared state contains a per-card event so the owner can receive the
+      // visual after a remote turn. No public effect, log or game-wide lock.
+      card.bannerGammaEvent={id:String(G.matchId)+':'+G.turn+':'+old.id,at:Date.now()};
+    }
     recordCardOrigin(card,'ブルースバナー',old.name+'から変化');
     p.hand[i]=card;
-    log('ブルースバナー：'+p.name+'の手札のカードが'+name+'に変化しました。');
+  }
+}
+// Owner-only gamma-ray morph; the card is already transformed in the rules.
+const BANNER_GAMMA_MS=2200, BANNER_GAMMA_FRESH_MS=15000;
+let bannerGammaMatch=null;
+const bannerGammaSeen=new Map();
+function resetBannerGammaPresentation(){
+  bannerGammaMatch=null;bannerGammaSeen.clear();
+  document.querySelectorAll('#hand .banner-gamma-morph').forEach(el=>el.remove());
+  document.querySelectorAll('#hand .banner-gamma-active').forEach(el=>el.classList.remove('banner-gamma-active'));
+}
+function bannerGammaLocalCards(now=Date.now()){
+  if(!G||(onlineMode&&(!Number.isInteger(window.onlineSeat)||window.onlineSeat<0)))return [];
+  const owner=G.players[activeHumanSeat()];
+  if(!owner?.human)return [];
+  return owner.hand.filter(c=>c.name==='ハルク'&&c.bannerHulk&&c.bannerGammaEvent?.id&&
+    Number.isFinite(c.bannerGammaEvent.at)&&now-c.bannerGammaEvent.at<=BANNER_GAMMA_FRESH_MS);
+}
+function syncBannerGammaPresentation(){
+  if(!G)return;
+  const key=String(G.matchId)+':'+(onlineMode?window.onlineSeat:0);
+  if(bannerGammaMatch!==key){resetBannerGammaPresentation();bannerGammaMatch=key;}
+  const hand=document.getElementById('hand'),now=Date.now();
+  if(!hand)return;
+  const cards=bannerGammaLocalCards(now);
+  for(const c of cards){
+    const event=c.bannerGammaEvent;
+    let started=bannerGammaSeen.get(event.id);
+    if(started==null){started=now;bannerGammaSeen.set(event.id,started);}
+    const elapsed=now-started;
+    if(elapsed>=BANNER_GAMMA_MS)continue;
+    // No rendering in an opponent hand, field, shared effect modal or log.
+    const el=[...hand.querySelectorAll(':scope > .card')].find(n=>n.dataset.id===c.id);
+    if(!el||el.querySelector('.banner-gamma-morph'))continue;
+    const overlay=document.createElement('div');
+    overlay.className='banner-gamma-morph';overlay.setAttribute('aria-hidden','true');
+    overlay.style.setProperty('--gamma-elapsed',(-Math.max(0,elapsed))+'ms');
+    const old=DATA.catalog.find(x=>x.name==='ブルースバナー');
+    // A static, non-interactive replica of the old hand card. The actual
+    // Hulk card remains beneath and is revealed continuously by the wipe.
+    overlay.innerHTML='<div class="banner-gamma-old"><span class="cost" data-cost="0">0</span><div class="num">1</div><div class="name">'+escapeHtml(old.name)+'</div><div class="meta">'+escapeHtml(old.tribe)+'</div><div class="meta bp-meta">BP '+old.bp.toLocaleString()+'</div><div class="effect">'+escapeHtml(old.effect)+'</div>'+tribeIconHtml(old.tribe)+'</div><div class="banner-gamma-rays"></div><div class="banner-gamma-core"></div><div class="banner-gamma-particles"></div>';
+    el.classList.add('banner-gamma-active');
+    el.appendChild(overlay);
+    // Keep the original run time across routine rerenders and Firebase packets.
+    setTimeout(()=>{overlay.remove();el.classList.remove('banner-gamma-active');},BANNER_GAMMA_MS-elapsed);
   }
 }
 // Magneto: serializable pre-play phase. No card movement or cost payment until landing.
@@ -8628,14 +8684,14 @@ function grimnirPlan(p,c){
 // Share the same hand-spell eligibility between the cut-in and the fanfare.
 function hachiwareFanfareSpells(p){return p.hand.filter(x=>x.kind==='spell');}
 // The cut-in and actual effect use precisely the same original-number condition.
-function arkveldFanfareReady(p){return [1,2,3,4,5,6,7].every(n=>p.grave.some(x=>isDragon(x)&&Number(x.sunrakuOriginalNumber||originalCard(x).number)===n));}
+function arkveldFanfareReady(p){return !!p&&[1,2,3,4,5,6,7].every(n=>p.grave.some(x=>isDragon(x)&&Number(x.sunrakuOriginalNumber||originalCard(x).number)===n));}
 function resolveJanuaryFanfare(pi,c){
  const p=G.players[pi];
  const choose=(stage,cards,min=1,max=1,extra={})=>{if(cards.length>=min&&cards.length)beginExcelChoice({owner:pi,actor:pi,source:c.name,stage,ids:cards.map(x=>x.id),min,max:Math.min(max,cards.length),...extra});};
  switch(c.name){
  case 'アルシュベルド':
    if(arkveldFanfareReady(p)){
-     applyNumberChange({source:c.name,value:7,priority:0,cardIds:[c.id]});log(c.name+'：数字7に変化し、場を流します。');flow(pi);G.flowResumeSeat=G.current;
+     log(c.name+'：龍種族の条件を満たしたため、場を流します。');flow(pi);G.flowResumeSeat=G.current;
    }return true;
  case 'ハク':choose('hakuReturn',p.grave.filter(x=>isDragon(x)&&Number(originalCard(x).cost)>=2));return true;
  case 'エアリス':[...p.hand,...p.deck].filter(x=>x.kind==='spell').forEach(x=>{x.cost=0;x.aerithZeroCost=true;});return true;

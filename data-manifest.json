@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": "23b9ffe82724b5db31dbe1ad45f80b0963f400ebb908fad6d2d7877d86a7d6f2",
+  "revision": "d1c7b6476b91de82fe04c4df1ffdf9c2ee6cf7976170b07bd3df9bf3a2be5b9c",
   "files": [
     {
       "path": "effects1/allmight-effect.css",
@@ -29,8 +29,8 @@
     },
     {
       "path": "effects1/battle-ui.css",
-      "size": 8681,
-      "sha256": "dd21b136e6ff220510763e8e4b2f12c8df60442b1ee49921053872f9c4a3a68b"
+      "size": 11135,
+      "sha256": "a3a0ba43b4ea6626d718dc46dce06fdd7191072133a13be05376d874b234c274"
     },
     {
       "path": "effects1/battle-ui.js",
@@ -49,8 +49,8 @@
     },
     {
       "path": "effects1/card-catalog.js",
-      "size": 81536,
-      "sha256": "f8b1e4b5e187f802b5aa9bda67a9e4f82514723665a2eab827592c7f0193c3fd"
+      "size": 81554,
+      "sha256": "666a715954128c6843c20443838a10dd34718eafd70dada76d4ad733641b1400"
     },
     {
       "path": "effects1/conan.css",
@@ -109,8 +109,8 @@
     },
     {
       "path": "effects1/game-engine.js",
-      "size": 420768,
-      "sha256": "b2026278e933ce7283087a00bf1cb6105949af4d7ee5a5bfaec1a12258e7b0d5"
+      "size": 424446,
+      "sha256": "6de40ef801b5c0a3fb9942fbd9fa04574cd9907500f640e409bcdcab8c9af8f5"
     },
     {
       "path": "effects1/gas-entry.css",
@@ -964,8 +964,8 @@
     },
     {
       "path": "index.html",
-      "size": 57271,
-      "sha256": "a02d598ecba4f7d38e1dfe82c48674822ec02c647119163a7d1536aaffa63089"
+      "size": 57266,
+      "sha256": "d76a47bf13be2b921e6a71eb787e9731b8c4957c0662cd785eb52f8f9c0a390a"
     },
     {
       "path": "manifest.webmanifest",
@@ -974,13 +974,13 @@
     },
     {
       "path": "online-mode-4.html",
-      "size": 55354,
-      "sha256": "7a57b46cd8be0d5140ca11cdf9f9475e540410158e759d0e7338736ebba73499"
+      "size": 55349,
+      "sha256": "613d7f8ab25a019ce17424f3568b47f2272451aae7322e6607e2fdd02d661e18"
     },
     {
       "path": "online-mode.html",
-      "size": 55025,
-      "sha256": "e23c2c6793658d41ed89c5c9932b2b996624914368614dbec247869ad551012e"
+      "size": 55020,
+      "sha256": "cfa3cf54be2ad0a70dcb248fb18b4954143205ccc1e491d09205af4d401f59d7"
     },
     {
       "path": "pwa/app-icon-180.png",
@@ -1014,8 +1014,8 @@
     },
     {
       "path": "pwa/data-download.js",
-      "size": 5236,
-      "sha256": "b1a2889f704b54329a6ba9a7a86b31ac9775127f24233def63eba3de5984ec83"
+      "size": 5426,
+      "sha256": "ba675a177765c014d75735b2a0876720540dbb532cb0fec2d5bf18a37444750a"
     },
     {
       "path": "pwa/icon-180.png",
