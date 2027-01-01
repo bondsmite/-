@@ -545,6 +545,7 @@ function newGame() {
   clearPantherEntry(false);
   clearFrierenEntry();
   clearMarvelEntry();
+  resetFatalisEntry();
   clearBocchiEntry(false);
   stopDeckBuilderBgm(true,false);
   clearShikiScene();
@@ -948,11 +949,12 @@ function canPlayBase(c, p, candidateTop=null) {
   return false;
 }
 function render() {
-  if(!G){clearMagnetoEntry();clearInfinityEntry(false);clearPantherEntry(false);clearBocchiEntry(false);clearFrierenEntry();clearMarvelEntry();}
+  if(!G){clearMagnetoEntry();clearInfinityEntry(false);clearPantherEntry(false);clearBocchiEntry(false);clearFrierenEntry();clearMarvelEntry();clearFatalisEntry();}
   syncShikiPresentation();
   syncLibraPresentation();
   if(G?.winner)doomReview();
   syncBocchiEntry();
+  syncFatalisMusic();
   syncGameBgmToDecks();
   if (!G) return;
   syncFollowerVoices();
@@ -1223,6 +1225,7 @@ function render() {
   syncPantherEntry();
   syncFrierenEntry();
   syncMarvelEntry();
+  syncFatalisEntry();
   notifyGameChanged();
 }
 let selectedMadokaId = null;
@@ -2047,7 +2050,7 @@ function playCard() {
     (locked || G?.initialLeadPending || window.DAISHUGO_ONLINE_ADAPTER?.busy)
   )
     return;
-  if (!G || G.winner || G.pendingExcelChoice || G.pendingSpellAnnouncement || G.pendingMagnetoEntry || G.pendingInfinityEntry || G.pendingPantherEntry || G.pendingBocchiEntry || G.pendingFrierenEntry || G.pendingMarvelEntry) return;
+  if (!G || G.winner || G.pendingExcelChoice || G.pendingSpellAnnouncement || G.pendingMagnetoEntry || G.pendingInfinityEntry || G.pendingPantherEntry || G.pendingBocchiEntry || G.pendingFrierenEntry || G.pendingMarvelEntry || G.pendingFatalisEntry) return;
   if (sunrakuState) {
     document.getElementById("notice").textContent =
       "サンラクの効果処理中です。選択を完了してください。";
@@ -2230,7 +2233,7 @@ function stopGameBgms() {
   activeGameBgm = 0;
 }
 function playGameBgm(which) {
-  if(entryBgmPause||deckBuilderIsOpen())return;
+  if(G?.pendingFatalisEntry||entryBgmPause||deckBuilderIsOpen())return;
   if(G?.shikiResolution || G?.pendingShikiEntry || (G?.pendingExcelChoice?.stage.startsWith('libra') && G.pendingExcelChoice.stage!=='libraSearch'))return;
   if(zomaBgmSession)return;
   if (!gameBgmEnabled) {
@@ -3690,7 +3693,7 @@ function playAllMightEffectSound() {
   }
 }
 function doPlay(pi, idx, spellId = null, effectPlay = false) {
-  if(G.pendingSpellAnnouncement||G.pendingMagnetoEntry||G.pendingInfinityEntry||G.pendingPantherEntry||G.pendingBocchiEntry||G.pendingFrierenEntry||G.pendingMarvelEntry)return false;
+  if(G.pendingSpellAnnouncement||G.pendingMagnetoEntry||G.pendingInfinityEntry||G.pendingPantherEntry||G.pendingBocchiEntry||G.pendingFrierenEntry||G.pendingMarvelEntry||G.pendingFatalisEntry)return false;
   const announcingPlayer=G.players[pi], announcingCard=announcingPlayer?.hand[idx];
   const announcingSpell=announcingPlayer?.hand.find(x=>x.id===spellId);
   if(!announcingCard)return false;
@@ -3992,8 +3995,11 @@ function doPlay(pi, idx, spellId = null, effectPlay = false) {
   }
   return continueFollowerPlay(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay});
 }
-function continueFollowerPlay(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay,pantherShown,frierenShown,marvelShown}={}){
+function continueFollowerPlay(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay,pantherShown,frierenShown,marvelShown,fatalisShown}={}){
   const p=G.players[pi];
+  if(c.name==='ミラボレアス'&&!fatalisShown){
+    queueFatalisEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay});return true;
+  }
   if(c.name==='ブラックパンサー'&&!pantherShown){
     queuePantherEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay});return true;
   }
@@ -4586,7 +4592,7 @@ function pass() {
   } else afterAction(activeHumanSeat());
 }
 function doPass(pi) {
-  if(G.pendingMagnetoEntry||G.pendingInfinityEntry||G.pendingPantherEntry||G.pendingBocchiEntry||G.pendingFrierenEntry||G.pendingMarvelEntry)return false;
+  if(G.pendingMagnetoEntry||G.pendingInfinityEntry||G.pendingPantherEntry||G.pendingBocchiEntry||G.pendingFrierenEntry||G.pendingMarvelEntry||G.pendingFatalisEntry)return false;
   let p = G.players[pi];
   if(p.human && G.field.length && G.players.some(x=>x.doomAI) && doomPower(G.field.at(-1).card)>=6){const stats=doomStats(p);stats.highPass=(stats.highPass||0)+1;}
   p.passed = true;
@@ -4604,7 +4610,7 @@ function doPass(pi) {
   return false;
 }
 function flow(flowPlayer) {
-  if(G.pendingBocchiEntry||G.pendingFrierenEntry||G.pendingMarvelEntry)return;
+  if(G.pendingBocchiEntry||G.pendingFrierenEntry||G.pendingMarvelEntry||G.pendingFatalisEntry)return;
   const fairy=G.field.some(e=>e.player===flowPlayer && e.card.name==='ティンカーベル');
   const top=G.field.at(-1);
   const homura=top && top.player===flowPlayer && top.card.name==='暁美ほむら' && !top.card.homuraFlowDecided && !top.card.avaReturn ? top : null;
@@ -6338,6 +6344,7 @@ document.getElementById("returnMenuBtn").addEventListener("click", () => {
   clearPantherEntry(false);
   clearFrierenEntry();
   clearMarvelEntry();
+  resetFatalisEntry();
   clearBocchiEntry(false);
   stopDeckBuilderBgm(true,false);
   clearShikiScene();
@@ -7613,7 +7620,7 @@ function syncLemonChains(){
 }
 
 function recoverMatchMusic(){
-  if(entryBgmPause||deckBuilderIsOpen())return;
+  if(G?.pendingFatalisEntry||entryBgmPause||deckBuilderIsOpen())return;
   if(G?.shikiResolution || G?.pendingShikiEntry || (G?.pendingExcelChoice?.stage.startsWith('libra') && G.pendingExcelChoice.stage!=='libraSearch'))return;
   if(document.hidden || !G || G.winner || !gameBgmEnabled || (!onlineMode && !gameStarted))return;
   const session=zomaBgmSession;
@@ -7687,7 +7694,15 @@ function resumeAddedQueue(actor){
   const q=G.addedQueue.shift();
   if(q.type==='fatalis'||q.type==='ender'){
    const cards=G.players[q.owner].deck.filter(isDragon);
-   if(cards.length){beginExcelChoice({...q,actor:q.actor??actor,stage:q.type==='fatalis'?'fatalisDestroy':'enderAdd',ids:cards.map(x=>x.id),min:0,max:1});return !!G.pendingExcelChoice||resumeAddedQueue(actor);}
+   if(cards.length){
+     // First publish the previous effect's zone changes, then give the
+     // triggered card its own source, owner, and effect ID. This also
+     // covers Fatalis -> Ender Dragon -> Ender Dragon chains.
+     collectEffectResults(true);G.effectResultContext=null;
+     startEffectResults(q.owner,q.source);
+     beginExcelChoice({...q,actor:q.actor??actor,stage:q.type==='fatalis'?'fatalisDestroy':'enderAdd',ids:cards.map(x=>x.id),min:0,max:1});
+     return !!G.pendingExcelChoice||resumeAddedQueue(actor);
+   }
    continue;
   }
   if(q.type==='shikiEntry'){
@@ -8625,12 +8640,18 @@ function resolveJanuaryChoice(q,ids,cpu){
  case 'velkhanaDestroy':if(card){const minimum=fieldNumber(card);if(destroy(card))(G.velkhanaBans ||= []).push({owner:q.owner,round:G.turn+1,minimum});}return true;
  case 'guelDestroy':ids.forEach(id=>destroy(p.hand.find(x=>x.id===id)));return true;
  case 'enderAdd':{
-   const x=p.deck.find(x=>x.id===ids[0]);if(x){p.deck=p.deck.filter(y=>y.id!==x.id);p.hand.push(x);}
+   const x=p.deck.find(x=>x.id===ids[0]);if(x){
+     p.deck=p.deck.filter(y=>y.id!==x.id);p.hand.push(x);
+     log(p.name+'：エンダードラゴンの効果で山札の「'+x.name+'」を手札に加えました。');
+   }
+   collectEffectResults(true);
    const cards=p.deck.filter(isDragon);
    if(cards.length)beginExcelChoice({...q,stage:'enderDestroy',ids:cards.map(x=>x.id),min:0,max:1});
    else p.deck=shuffle(p.deck);return true;
  }
- case 'enderDestroy':case 'fatalisDestroy':if(ids.length)destroyJanuaryDeck(p,p.deck.find(x=>x.id===ids[0]),source,q.owner);p.deck=shuffle(p.deck);return true;
+ case 'enderDestroy':case 'fatalisDestroy':
+   if(ids.length)destroyJanuaryDeck(p,p.deck.find(x=>x.id===ids[0]),source,q.owner);
+   collectEffectResults(true);p.deck=shuffle(p.deck);return true;
  case 'mashiroCard':if(card)beginExcelChoice({...q,stage:'mashiroNumber',cardId:card.id,ids:['1','2','3','4','5','6','7'],min:1,max:1});return true;
  case 'mashiroNumber':{const x=p.hand.find(x=>x.id===q.cardId);if(x){applyNumberChange({source,value:Number(ids[0]),includeL:true,priority:3,cardIds:[x.id]});x.mashiroZeroCost=true;}return true;}
  case 'purifyCard':{
@@ -8645,4 +8666,87 @@ function resolveJanuaryChoice(q,ids,cpu){
  case 'hachiwareDestroy':ids.forEach(id=>destroy(p.hand.find(x=>x.id===id)));drawCards(p,5);return true;
  default:return false;
  }
+}
+
+// Fatalis: timed, serialized hand-to-field entry. The driver alone can resume play.
+// 2.993 seconds of supplied roar, followed by approximately 2 seconds of flames.
+const FATALIS_ENTRY_MS=5000,FATALIS_ROAR_MS=3000,FATALIS_BGM_MS=307252;
+const FATALIS_BGM_SOURCE='./effects4/fatalis-bgm.m4a';
+let fatalisTimer=null,fatalisTimerId=null,fatalisMusicHold=null,lastFatalisBgmId=null;
+function clearFatalisEntry(){
+  if(fatalisTimer!==null)clearTimeout(fatalisTimer);
+  fatalisTimer=null;fatalisTimerId=null;
+  window.stopFatalisVisual?.();
+}
+function resetFatalisEntry(){
+  clearFatalisEntry();
+  fatalisMusicHold?.release?.(false);fatalisMusicHold=null;
+  if(zomaBgmSession?.source===FATALIS_BGM_SOURCE)cancelZomaBgm();
+  if(G){delete G.pendingFatalisEntry;delete G.fatalisBgmEvent;}
+}
+function queueFatalisEntry(pi,c,continuation){
+  const serial=G.fatalisEntrySerial=(G.fatalisEntrySerial||0)+1;
+  G.pendingFatalisEntry={id:String(G.matchId)+':fatalis:'+serial,owner:pi,driver:activeHumanSeat(),
+    cardId:c.id,continuation,duration:FATALIS_ENTRY_MS,roarDuration:FATALIS_ROAR_MS,endsAt:Date.now()+FATALIS_ENTRY_MS};
+  locked=true;G.actionLocked=true;selected=selectedSpell=previewHandId=null;
+  log('ミラボレアス：登場演出のため試合を5秒間停止します。');
+  closeCardZoom();render();
+}
+function syncFatalisMusic(){
+  const live=G?.pendingFatalisEntry;
+  if(!G||G.winner){
+    if(fatalisMusicHold){fatalisMusicHold.release?.(false);fatalisMusicHold=null;}
+    if(zomaBgmSession?.source===FATALIS_BGM_SOURCE)cancelZomaBgm();
+    return;
+  }
+  if(live){
+    if(fatalisMusicHold?.id!==live.id){
+      fatalisMusicHold?.release?.(false);
+      fatalisMusicHold={id:live.id,match:G.matchId,release:window.pauseBattleMusicForEntry?.()};
+    }
+    return;
+  }
+  const song=G.fatalisBgmEvent;
+  const hold=fatalisMusicHold;fatalisMusicHold=null;
+  // A rollback/cancel can remove the entry without publishing a new theme.
+  if(hold)hold.release?.(hold.match===G.matchId&&song?.id!==hold.id);
+  if(!song||song.id===lastFatalisBgmId)return;
+  lastFatalisBgmId=song.id;
+  const elapsed=Math.max(0,Date.now()-song.startedAt);
+  if(elapsed>=FATALIS_BGM_MS)return;
+  // On reconnect do not resurrect Fatalis over a newer character theme.
+  const newerThemes=new Set(['佐野万次郎','大魔王ゾーマ','ともだち','アルセウス','ガス人間','竈門炭治郎','江戸川コナン','セーラームーン','後藤ひとり','シキ','リブラ']);
+  if((G.playEvents||[]).some(e=>e.playedAt>song.startedAt&&newerThemes.has(e.card?.name))||
+    [G.bocchiBgmEvent,G.shikiSong,G.libraSong].some(x=>x?.startedAt>song.startedAt))return;
+  try{startCharacterBgm(FATALIS_BGM_SOURCE,{resumeAt:elapsed/1000});}catch(err){console.warn('Fatalis BGM:',err);}
+}
+function syncFatalisEntry(){
+  const e=G?.pendingFatalisEntry;
+  if(!e||G.winner){clearFatalisEntry();return;}
+  try{window.syncFatalisVisual?.(e);}catch(err){console.warn('Fatalis visual:',err);window.stopFatalisVisual?.();}
+  if(fatalisTimerId===e.id)return;
+  if(fatalisTimer!==null)clearTimeout(fatalisTimer);
+  fatalisTimerId=e.id;
+  const finish=()=>{
+    fatalisTimer=null;
+    if(G?.pendingFatalisEntry?.id!==e.id||G.winner){clearFatalisEntry();return;}
+    if(Date.now()<e.endsAt){fatalisTimer=setTimeout(finish,e.endsAt-Date.now());return;}
+    window.stopFatalisVisual?.();
+    if(onlineMode&&activeHumanSeat()!==e.driver)return;
+    if(!finishFatalisEntry(e.id))fatalisTimer=setTimeout(finish,80);
+  };
+  fatalisTimer=setTimeout(finish,Math.max(0,e.endsAt-Date.now()));
+}
+function finishFatalisEntry(id){
+  const e=G?.pendingFatalisEntry;
+  if(!e||e.id!==id||G.winner||Date.now()<e.endsAt)return false;
+  if(onlineMode&&(activeHumanSeat()!==e.driver||!canOperateEffect(e.driver)||!window.DAISHUGO_ONLINE_ADAPTER?.hasCommittedFatalisEntry?.(id)))return false;
+  const entry=G.field.find(x=>x.player===e.owner&&x.card.id===e.cardId&&x.card.name==='ミラボレアス');
+  delete G.pendingFatalisEntry;clearFatalisEntry();locked=false;G.actionLocked=false;
+  if(entry){
+    G.fatalisBgmEvent={id:e.id,startedAt:Date.now()};
+    syncFatalisMusic();
+    continueFollowerPlay(e.owner,entry.card,{...e.continuation,fatalisShown:true});
+  }else syncFatalisMusic();
+  afterAction(e.owner);notifyGameChanged();return true;
 }

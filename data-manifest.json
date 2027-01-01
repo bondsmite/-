@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": "06fc23c67cd028ba4422db3d6ad1b1b1937a11f96f9f5e5c3570153a1433cdd0",
+  "revision": "17aaaac0784596c99c23740805b67d26694f1ee803179a1258ef49a3c10eee4e",
   "files": [
     {
       "path": "effects1/allmight-effect.css",
@@ -83,6 +83,16 @@
       "sha256": "130b1e2b1af67f6be3f3d983ef143e7839618a79f354511e36ff644190bdfaa0"
     },
     {
+      "path": "effects1/fatalis-entry.css",
+      "size": 978,
+      "sha256": "8019b15cf0dccb770f1f5d1ebbe9073259ebf70dbe6173350d48978f5bdac6e5"
+    },
+    {
+      "path": "effects1/fatalis-entry.js",
+      "size": 9973,
+      "sha256": "3d45070c3b64d8685a8f33f7331f56071a0220f160943cb9d307f6ec62126431"
+    },
+    {
       "path": "effects1/frieren-entry.css",
       "size": 336,
       "sha256": "151fb0be7f68cdef731d801be0482bc026598e6256f07a16cb5cf4c8ae4e690a"
@@ -94,8 +104,8 @@
     },
     {
       "path": "effects1/game-engine.js",
-      "size": 397514,
-      "sha256": "41afebd0b8c939e085cf622ffb7eaaa350a7ff0877435539ee85e97610bfc23f"
+      "size": 402750,
+      "sha256": "6f908b844904b37b1284ed3897e0086fd450946daa82b7ffa2afae4d5c7c79a4"
     },
     {
       "path": "effects1/gas-entry.css",
@@ -209,8 +219,8 @@
     },
     {
       "path": "effects1/online-adapter.js",
-      "size": 26814,
-      "sha256": "2a6182ed886fb93c9f57d9dea88a2d6298bb94060db528bd418c689e18f11a8e"
+      "size": 27017,
+      "sha256": "f93ea47601b7d46810b8fc884aafdb326d1c5cb465a9d3f284e325f58e6e2d35"
     },
     {
       "path": "effects1/online-animations.js",
@@ -234,8 +244,8 @@
     },
     {
       "path": "effects1/reliable-audio.js",
-      "size": 9424,
-      "sha256": "801f48fac405d795ce56be5a438a1abcb07c84e7050154c80e58e8693d390e34"
+      "size": 9475,
+      "sha256": "8eb37600d0cd95f9bde8afd475d44cff62cf03ab83cd0b21aa51695a6e6ad21f"
     },
     {
       "path": "effects1/sailor-details.js",
@@ -526,6 +536,16 @@
       "path": "effects4/doctor-doom-voice.mp3",
       "size": 92233,
       "sha256": "c2404c0faf12d622a96dfd85ae61788735e5a03683e780b907273dc5dadc9b4a"
+    },
+    {
+      "path": "effects4/fatalis-bgm.m4a",
+      "size": 7434426,
+      "sha256": "a59e4832506efea3b5b87f7e835665a7fcf46be6e892644d09d5843764e70bcb"
+    },
+    {
+      "path": "effects4/fatalis-roar.m4a",
+      "size": 75099,
+      "sha256": "42838ebcdfe78b7829ca75f5da3455379e4acbb11f06a618e2e8142da15a652a"
     },
     {
       "path": "effects4/frieren-entry.mp3",
@@ -829,8 +849,8 @@
     },
     {
       "path": "index.html",
-      "size": 56383,
-      "sha256": "b51f5e50e30857743a92c8b5e4c1d01f0a9289043aaa2268ec3538d732a1d51a"
+      "size": 56535,
+      "sha256": "9e8762ec4298a2e3dad6c090f9353df6f386e9276a08f58af352f18e5c4cb1ba"
     },
     {
       "path": "manifest.webmanifest",
@@ -839,13 +859,13 @@
     },
     {
       "path": "online-mode-4.html",
-      "size": 54457,
-      "sha256": "223fc8511a8ad9f1e732578771ac8f952a370e4fe79b10d49fa39332db41b55f"
+      "size": 54612,
+      "sha256": "205e8dbd29c379e4da459ce914f86c79a61e0de55d17ed603b6f7445ed9dfc12"
     },
     {
       "path": "online-mode.html",
-      "size": 54128,
-      "sha256": "5af09020fbc32dfd655d5d6ab8ab952a3b2365cb7106b3d1043db1e7eb01e828"
+      "size": 54283,
+      "sha256": "4eb889744ef409f82a7f6a600e67d43235f1f197de013869d3e4a8fbe08dd2cb"
     },
     {
       "path": "pwa/app-icon-180.png",
