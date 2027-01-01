@@ -35,7 +35,7 @@ function syncGasEntry(){
     setTimeout(function finish(){
       if(!G?.pendingGasEntry || G.matchId+':'+G.pendingGasEntry.sequence!==key)return;
       if(!canOperateEffect(event.driver)){setTimeout(finish,50);return;}
-      const played=G.field.find(entry=>entry.card.id===event.cardId);
+      const played=G.field.find(entry=>entry.card.id===event.cardId)||replayEntryCard(event,'ガス人間');
       delete G.pendingGasEntry;
       locked=false;
       G.actionLocked=false;

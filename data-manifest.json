@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": "d1c7b6476b91de82fe04c4df1ffdf9c2ee6cf7976170b07bd3df9bf3a2be5b9c",
+  "revision": "9260fdbe0633f95d5aa3b0c6ad72420393fece7fd0461dbd8c4af79c0b2067ce",
   "files": [
     {
       "path": "effects1/allmight-effect.css",
@@ -109,8 +109,8 @@
     },
     {
       "path": "effects1/game-engine.js",
-      "size": 424446,
-      "sha256": "6de40ef801b5c0a3fb9942fbd9fa04574cd9907500f640e409bcdcab8c9af8f5"
+      "size": 426149,
+      "sha256": "0dd38307118a3218cd805f7fa515144bd5e08d9e92a8c800937fc8d43c4e897d"
     },
     {
       "path": "effects1/gas-entry.css",
@@ -119,8 +119,8 @@
     },
     {
       "path": "effects1/gas-entry.js",
-      "size": 2475,
-      "sha256": "01a0c7e8f917a31b7d975a8d5b3d3b18b290b12e66557bf436d8d45515cdc682"
+      "size": 2514,
+      "sha256": "7529ccfa7e2698db0055304e5bd9cb95ee9f8a2a2b3228a3fdf5c924f97320c9"
     },
     {
       "path": "effects1/grimnir-entry.css",
@@ -194,8 +194,8 @@
     },
     {
       "path": "effects1/lobby.js",
-      "size": 5052,
-      "sha256": "c6131425711dc262f6eef573e2186a1077992a510942686121fd85076e7e77dc"
+      "size": 5111,
+      "sha256": "9775f93b324fd2de170a17ac7c19a08996978476b8059c2436e38681f7b75ee7"
     },
     {
       "path": "effects1/luxord-entry.js",
@@ -254,8 +254,8 @@
     },
     {
       "path": "effects1/online-adapter.js",
-      "size": 27844,
-      "sha256": "a067f540a6e1111a73143375f931a5f005b3c76191e07dbd14ff767daf2bc0e4"
+      "size": 27944,
+      "sha256": "342bd8f1b5eabd01262ec06fec75eb7b1d573c5b9987f6317aaecf06f124dc6b"
     },
     {
       "path": "effects1/online-animations.js",
@@ -965,7 +965,7 @@
     {
       "path": "index.html",
       "size": 57266,
-      "sha256": "d76a47bf13be2b921e6a71eb787e9731b8c4957c0662cd785eb52f8f9c0a390a"
+      "sha256": "99da0b82db1e96a60136600aab5938e3708af81e0ddaaccf2c5f14a3b2e5c6e2"
     },
     {
       "path": "manifest.webmanifest",
@@ -974,13 +974,13 @@
     },
     {
       "path": "online-mode-4.html",
-      "size": 55349,
-      "sha256": "613d7f8ab25a019ce17424f3568b47f2272451aae7322e6607e2fdd02d661e18"
+      "size": 55339,
+      "sha256": "3c10cf523be53ddb5cd1677f6f83457e7c0131b469a95f082527c8e6e93b7326"
     },
     {
       "path": "online-mode.html",
-      "size": 55020,
-      "sha256": "cfa3cf54be2ad0a70dcb248fb18b4954143205ccc1e491d09205af4d401f59d7"
+      "size": 55010,
+      "sha256": "ac640bd2560ba33d7c9ed3f636a8c528d507fc4ad7f98a8681dfbb9b58b5db0e"
     },
     {
       "path": "pwa/app-icon-180.png",
@@ -1014,8 +1014,8 @@
     },
     {
       "path": "pwa/data-download.js",
-      "size": 5426,
-      "sha256": "ba675a177765c014d75735b2a0876720540dbb532cb0fec2d5bf18a37444750a"
+      "size": 5581,
+      "sha256": "9a77ba9efc5f59edb2c94703002986f7e7be899f2252eed8f146ddfbabe4f555"
     },
     {
       "path": "pwa/icon-180.png",
@@ -1052,5 +1052,10 @@
       "size": 1047,
       "sha256": "0e7b5a8aa0b22bdad5a96704070f3517a09eea627e10caf882fdcca32e3f5ca0"
     }
-  ]
+  ],
+  "codeBundle": {
+    "path": "data-release/code-9260fdbe0633f95d5aa3b0c6ad72420393fece7fd0461dbd8c4af79c0b2067ce.json",
+    "size": 5319754,
+    "sha256": "4e82d74bd03e2f8d426bdb0679671765fa3ae642da40ec42b46779a58a95d40a"
+  }
 }

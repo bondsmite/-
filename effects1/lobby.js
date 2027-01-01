@@ -1,3 +1,4 @@
+/* OB6 static release 2027-01-02: verified lobby asset. */
 (()=>{
   const byId=id=>document.getElementById(id);
   const menu=byId('mainMenu'), panels=[...menu.querySelectorAll('.lobby-panel')];
@@ -10,7 +11,7 @@
   music.loop=true;
   music.dataset.channel='menu';
   function syncMusic(){
-    const visible=!menu.hidden && menu.style.display!=='none' && !byId('onlineModeShell').classList.contains('open') && !document.hidden;
+    const visible=!deckBuilderIsOpen() && !menu.hidden && menu.style.display!=='none' && !byId('onlineModeShell').classList.contains('open') && !document.hidden;
     const play=visible && window.DAISHUGO_AUDIO.level('menu')>0;
     const pending=window.DAISHUGO_AUDIO.isPending(music);
     if(!play){
@@ -19,6 +20,7 @@
       music.play().catch(()=>{});
     }
   }
+  window.syncLobbyMusic=syncMusic;
   const frame=byId('profileFrame');
   function refresh(){
     const title=selectedTitle(),name=loadPlayerName(),stats=loadTitleStats();
@@ -56,7 +58,7 @@
     slider.type='range';slider.min=0;slider.max=100;slider.step=5;
     slider.value=Math.round(window.DAISHUGO_AUDIO.level(key)*100);
     out.value=slider.value+'%';
-    slider.oninput=()=>{window.DAISHUGO_AUDIO.setLevel(key,Number(slider.value)/100);out.value=slider.value+'%';syncMusic();};
+    slider.oninput=()=>{window.DAISHUGO_AUDIO.setLevel(key,Number(slider.value)/100);out.value=slider.value+'%';syncMusic();window.syncDeckBuilderBgm?.();};
     row.append(label,slider,out);options.append(row);
   }
   const motion=document.createElement('select');
@@ -74,6 +76,7 @@
   }
   const observer=new MutationObserver(()=>{refresh();syncMusic();});
   observer.observe(menu,{attributes:true,attributeFilter:['hidden','style']});
+  observer.observe(byId('deckOverlay'),{attributes:true,attributeFilter:['hidden','style','class']});
   observer.observe(byId('onlineModeShell'),{attributes:true,attributeFilter:['class']});
   observer.observe(byId('playerSaveStatus'),{childList:true});
   function recoverMenuMusic(){

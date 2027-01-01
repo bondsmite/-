@@ -4011,31 +4011,31 @@ function doPlay(pi, idx, spellId = null, effectPlay = false) {
   }
   return continueFollowerPlay(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay});
 }
-function continueFollowerPlay(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay,pantherShown,frierenShown,marvelShown,fatalisShown,grimnirShown,hachiwareShown,mashiroShown,portraitShown}={}){
+function continueFollowerPlay(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay,pantherShown,frierenShown,marvelShown,fatalisShown,grimnirShown,hachiwareShown,mashiroShown,portraitShown,fanfareReplayCard}={}){
   const p=G.players[pi];
   if(!portraitShown&&(c.name==='エアリス'||c.name==='お父様'||(c.name==='アルシュベルド'&&arkveldFanfareReady(p)))){
-    queuePortraitEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay});return true;
+    queuePortraitEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay,fanfareReplayCard});return true;
   }
   if(c.name==='ましろ'&&!mashiroShown){
-    queueMashiroEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay});return true;
+    queueMashiroEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay,fanfareReplayCard});return true;
   }
   if(c.name==='ハチワレ'&&!hachiwareShown&&hachiwareFanfareSpells(p).length>=5){
-    queueHachiwareEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay});return true;
+    queueHachiwareEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay,fanfareReplayCard});return true;
   }
   if(c.name==='グリームニル'&&!grimnirShown){
-    queueGrimnirEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay});return true;
+    queueGrimnirEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay,fanfareReplayCard});return true;
   }
   if(c.name==='ミラボレアス'&&!fatalisShown){
-    queueFatalisEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay});return true;
+    queueFatalisEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay,fanfareReplayCard});return true;
   }
   if(c.name==='ブラックパンサー'&&!pantherShown){
-    queuePantherEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay});return true;
+    queuePantherEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay,fanfareReplayCard});return true;
   }
   if(c.name==='フリーレン'&&!frierenShown){
-    queueFrierenEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay});return true;
+    queueFrierenEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay,fanfareReplayCard});return true;
   }
   if((c.name==='アイアンマン'||c.name==='グリーンゴブリン')&&!marvelShown){
-    queueMarvelEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay});return true;
+    queueMarvelEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay,fanfareReplayCard});return true;
   }
   beginFollowerEffect(pi,c);
   if (
@@ -4471,7 +4471,7 @@ function continueFollowerPlay(pi,c,{allMightBelow,allMightFlowTrigger,buttercupF
   if (c.name === "ガス人間") {
     locked=true;
     G.actionLocked=true;
-    G.pendingGasEntry={sequence:G.effectSequence,cardId:c.id,owner:pi,driver:activeHumanSeat()};
+    G.pendingGasEntry={sequence:G.effectSequence,cardId:c.id,owner:pi,driver:activeHumanSeat(),continuation:fanfareReplayCard?{fanfareReplayCard}:undefined};
     log('ガス人間：白い煙が場を駆け巡る。7.5秒間、試合を停止します。');
     render();
     return true;
@@ -6932,7 +6932,7 @@ function resolveExcelFanfare(pi,c) {
       const cards = p.hand.filter(x => x.kind === 'follower' && ['1','2'].includes(currentNumberLabel(x)));
       if(cards.length){
         const endsAt=Date.now()+4000;
-        G.pendingTanjiroEntry={id:[G.matchId,c.id,endsAt].join(':'),owner:pi,driver:activeHumanSeat(),endsAt,ids:cards.map(x=>x.id)};
+        G.pendingTanjiroEntry={id:[G.matchId,G.effectSequence,c.id,endsAt].join(':'),owner:pi,driver:activeHumanSeat(),endsAt,ids:cards.map(x=>x.id)};
         locked=true;
         G.actionLocked=true;
         render();
@@ -6951,7 +6951,7 @@ function resolveExcelFanfare(pi,c) {
     case 'ぜんまいざむらい': {
       if(p.returnedHandRound!==G.turn || !p.deck.length)return true;
       const endsAt=Date.now()+6500;
-      G.pendingZenmaiEntry={owner:pi,driver:activeHumanSeat(),endsAt,id:[G.matchId,c.id,endsAt].join(':')};
+      G.pendingZenmaiEntry={owner:pi,driver:activeHumanSeat(),endsAt,id:[G.matchId,G.effectSequence,c.id,endsAt].join(':')};
       locked=true;
       G.actionLocked=true;
       render();
@@ -6972,7 +6972,7 @@ function resolveExcelFanfare(pi,c) {
     case 'キャプテン・アメリカ': {
       const choices=p.hand.filter(x=>x.kind==='follower'&&x.tribe==='英種族'&&effectiveCost(x,p)<=1&&canExtraPlayFromHand(x,p));
       const endsAt=Date.now()+3000;
-      G.pendingCaptainEntry={owner:pi,driver:activeHumanSeat(),endsAt,id:[G.matchId,c.id,endsAt].join(':'),ids:choices.map(x=>x.id)};
+      G.pendingCaptainEntry={owner:pi,driver:activeHumanSeat(),endsAt,id:[G.matchId,G.effectSequence,c.id,endsAt].join(':'),ids:choices.map(x=>x.id)};
       locked=true;
       G.actionLocked=true;
       render();
@@ -8364,17 +8364,34 @@ function finishStoneFanfare(pi,id,fallback,continuation){
   const c=G.field.find(e=>e.card.id===id)?.card||fallback;
   if(c)continueFollowerPlay(pi,c,continuation||{});
 }
+function replayEntryCard(event,expected){
+  const fallback=event?.continuation?.fanfareReplayCard;
+  if(!fallback||fallback.id!==event.cardId||fallback.name!==expected)return null;
+  const p=G.players[event.owner];
+  const live=p&&[...p.hand,...p.deck,...p.grave].find(c=>c.id===fallback.id&&c.name===expected);
+  return {player:event.owner,card:live||fallback};
+}
 function resumeStrangeRepeat(){
-  if(!G?.strangeRepeatQueue?.length||locked||hasPendingEffect()||effectResolutionDepth>0)return false;
+  if(!G?.strangeRepeatQueue?.length||G.winner||locked||G.resultPresentation?.active||G.addedQueue?.length||hasPendingEffect()||effectResolutionDepth>0)return false;
+  // The first fanfare has finished, including all of its choices and result
+  // overlays. Start a NEW effect sequence, but never play the card again.
   const q=G.strangeRepeatQueue.shift();
-  const c=G.field.find(e=>e.card.id===q.card.id)?.card||q.card;
+  const p=G.players[q.owner];
+  const at=G.field.findIndex(e=>e.card.id===q.card.id);
+  const c=at>=0?G.field[at].card:[...p.hand,...p.deck,...p.grave].find(x=>x.id===q.card.id)||q.card;
+  const below=at>0?G.field[at-1].card:null;
   if(q.remaining>1)G.strangeRepeatQueue.unshift({...q,remaining:q.remaining-1});
+  G.effectSequence=(G.effectSequence||0)+1;
+  const event={sequence:G.effectSequence,playedAt:Date.now(),actor:q.owner,driver:activeHumanSeat(),
+    fanfareReplay:true,spell:null,card:{id:c.id,name:c.name,number:c.number,effectActivated:c.name==='ともだち'?tomodachiCanActivate():true},
+    below:below?{kind:below.kind,name:below.name,number:currentNumberLabel(below)}:null};
+  G.playEvent=event;G.playEvents=[...(G.playEvents||[]),event].slice(-64);
   log('ドクターストレンジ：'+c.name+'のファンファーレを再発動します。');
-  beginFollowerEffect(q.owner,c);
-  if(c.name==='オールマイト'){drawCards(G.players[q.owner],1);if(q.below&&fieldNumber(q.below)===3&&G.field.length){flow(q.owner);G.flowResumeSeat=G.current;}}
-  else if(c.name==='ガブリエル')G.gabrielPendingOwner=addBuffOwner(G.gabrielPendingOwner,q.owner);
-  else resolveFanfare(q.owner,c);
-  // Keep resolution serial: if another choice or presentation starts, wait for it.
+  // Use the same pre-fanfare entry dispatcher, including the timed,
+  // authoritative pending phases (Panther, Frieren, Iron Man, etc.).
+  // The replay does not re-run doPlay, pay cost, or resolve a spell twice.
+  continueFollowerPlay(q.owner,c,{allMightBelow:below,allMightFlowTrigger:!!(below&&fieldNumber(below)===3),
+    fanfareReplayCard:{...c}});
   if(!locked&&!hasPendingEffect())checkWinner();
   return true;
 }
@@ -8482,7 +8499,7 @@ function finishPantherEntry(id){
   const e=G?.pendingPantherEntry;
   if(!e||e.id!==id||G.winner||Date.now()<e.endsAt)return false;
   if(onlineMode&&(activeHumanSeat()!==e.driver||!canOperateEffect(e.driver)||!window.DAISHUGO_ONLINE_ADAPTER?.hasCommittedPantherEntry?.(id)))return false;
-  const entry=G.field.find(x=>x.player===e.owner&&x.card.id===e.cardId&&x.card.name==='ブラックパンサー');
+  const entry=G.field.find(x=>x.player===e.owner&&x.card.id===e.cardId&&x.card.name==='ブラックパンサー')||replayEntryCard(e,'ブラックパンサー');
   delete G.pendingPantherEntry;clearPantherEntry(true);locked=false;G.actionLocked=false;
   if(entry)continueFollowerPlay(e.owner,entry.card,{...e.continuation,pantherShown:true});
   afterAction(e.owner);notifyGameChanged();
@@ -8590,7 +8607,7 @@ function finishFrierenEntry(id){
   const e=G?.pendingFrierenEntry;
   if(!e||e.id!==id||G.winner||Date.now()<e.endsAt)return false;
   if(onlineMode&&(activeHumanSeat()!==e.driver||!canOperateEffect(e.driver)||!window.DAISHUGO_ONLINE_ADAPTER?.hasCommittedFrierenEntry?.(id)))return false;
-  const entry=G.field.find(x=>x.player===e.owner&&x.card.id===e.cardId&&x.card.name==='フリーレン');
+  const entry=G.field.find(x=>x.player===e.owner&&x.card.id===e.cardId&&x.card.name==='フリーレン')||replayEntryCard(e,'フリーレン');
   delete G.pendingFrierenEntry;clearFrierenEntry();locked=false;G.actionLocked=false;
   if(entry)continueFollowerPlay(e.owner,entry.card,{...e.continuation,frierenShown:true});
   afterAction(e.owner);notifyGameChanged();return true;
@@ -8655,7 +8672,7 @@ function finishMarvelEntry(id){
   if(!e||e.id!==id||G.winner||Date.now()<e.endsAt)return false;
   if(onlineMode&&(activeHumanSeat()!==e.driver||!canOperateEffect(e.driver)||!window.DAISHUGO_ONLINE_ADAPTER?.hasCommittedMarvelEntry?.(id)))return false;
   const expected=e.kind==='iron'?'アイアンマン':'グリーンゴブリン';
-  const entry=G.field.find(x=>x.player===e.owner&&x.card.id===e.cardId&&x.card.name===expected);
+  const entry=G.field.find(x=>x.player===e.owner&&x.card.id===e.cardId&&x.card.name===expected)||replayEntryCard(e,expected);
   delete G.pendingMarvelEntry;clearMarvelEntry();locked=false;G.actionLocked=false;
   if(entry){
     if(e.kind==='goblin')entry.card.goblinEntryTargets=e.targets;
@@ -8836,7 +8853,7 @@ function finishFatalisEntry(id){
   const e=G?.pendingFatalisEntry;
   if(!e||e.id!==id||G.winner||Date.now()<e.endsAt)return false;
   if(onlineMode&&(activeHumanSeat()!==e.driver||!canOperateEffect(e.driver)||!window.DAISHUGO_ONLINE_ADAPTER?.hasCommittedFatalisEntry?.(id)))return false;
-  const entry=G.field.find(x=>x.player===e.owner&&x.card.id===e.cardId&&x.card.name==='ミラボレアス');
+  const entry=G.field.find(x=>x.player===e.owner&&x.card.id===e.cardId&&x.card.name==='ミラボレアス')||replayEntryCard(e,'ミラボレアス');
   delete G.pendingFatalisEntry;clearFatalisEntry();locked=false;G.actionLocked=false;
   if(entry){
     G.fatalisBgmEvent={id:e.id,startedAt:Date.now()};
@@ -8903,7 +8920,7 @@ function finishGrimnirEntry(id){
   const e=G?.pendingGrimnirEntry;
   if(!e||e.id!==id||G.winner||Date.now()<e.endsAt)return false;
   if(onlineMode&&(activeHumanSeat()!==e.driver||!canOperateEffect(e.driver)||!window.DAISHUGO_ONLINE_ADAPTER?.hasCommittedGrimnirEntry?.(id)))return false;
-  const entry=G.field.find(x=>x.player===e.owner&&x.card.id===e.cardId&&x.card.name==='グリームニル');
+  const entry=G.field.find(x=>x.player===e.owner&&x.card.id===e.cardId&&x.card.name==='グリームニル')||replayEntryCard(e,'グリームニル');
   delete G.pendingGrimnirEntry;clearGrimnirEntry();locked=false;G.actionLocked=false;
   syncGrimnirMusic();
   if(entry)continueFollowerPlay(e.owner,entry.card,{...e.continuation,grimnirShown:true});
@@ -8963,7 +8980,7 @@ function finishHachiwareEntry(id){
   const e=G?.pendingHachiwareEntry;
   if(!e||e.id!==id||G.winner||Date.now()<e.endsAt)return false;
   if(onlineMode&&(activeHumanSeat()!==e.driver||!canOperateEffect(e.driver)||!window.DAISHUGO_ONLINE_ADAPTER?.hasCommittedHachiwareEntry?.(id)))return false;
-  const entry=G.field.find(x=>x.player===e.owner&&x.card.id===e.cardId&&x.card.name==='ハチワレ');
+  const entry=G.field.find(x=>x.player===e.owner&&x.card.id===e.cardId&&x.card.name==='ハチワレ')||replayEntryCard(e,'ハチワレ');
   delete G.pendingHachiwareEntry;clearHachiwareEntry();locked=false;G.actionLocked=false;
   syncHachiwareMusic();
   if(entry)continueFollowerPlay(e.owner,entry.card,{...e.continuation,hachiwareShown:true});
@@ -9042,7 +9059,7 @@ function finishMashiroEntry(id){
   const e=G?.pendingMashiroEntry;
   if(!e||e.id!==id||G.winner||Date.now()<e.endsAt)return false;
   if(onlineMode&&(activeHumanSeat()!==e.driver||!canOperateEffect(e.driver)||!window.DAISHUGO_ONLINE_ADAPTER?.hasCommittedMashiroEntry?.(id)))return false;
-  const entry=G.field.find(x=>x.player===e.owner&&x.card.id===e.cardId&&x.card.name==='ましろ');
+  const entry=G.field.find(x=>x.player===e.owner&&x.card.id===e.cardId&&x.card.name==='ましろ')||replayEntryCard(e,'ましろ');
   delete G.pendingMashiroEntry;clearMashiroEntry();locked=false;G.actionLocked=false;
   if(entry){
     G.mashiroBgmEvent={id:e.id,startedAt:Date.now()};
@@ -9137,7 +9154,7 @@ function finishPortraitEntry(id){
   if(!e||e.id!==id||G.winner||Date.now()<e.endsAt)return false;
   if(onlineMode&&(activeHumanSeat()!==e.driver||!canOperateEffect(e.driver)||!window.DAISHUGO_ONLINE_ADAPTER?.hasCommittedPortraitEntry?.(id)))return false;
   const cfg=PORTRAIT_ENTRIES[e.kind];
-  const entry=G.field.find(x=>x.player===e.owner&&x.card.id===e.cardId&&x.card.name===cfg?.name);
+  const entry=G.field.find(x=>x.player===e.owner&&x.card.id===e.cardId&&x.card.name===cfg?.name)||replayEntryCard(e,cfg?.name);
   delete G.pendingPortraitEntry;clearPortraitEntry();locked=false;G.actionLocked=false;
   if(entry&&e.kind==='aerith')G.aerithBgmEvent={id:e.id,startedAt:Date.now()};
   if(entry&&e.kind==='arkveld'&&arkveldFanfareReady(G.players[e.owner]))G.arkveldBgmEvent={id:e.id,startedAt:Date.now()};

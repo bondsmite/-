@@ -20,7 +20,39 @@ async function readRemoteManifest(retry=0){
  if(manifest.schema!==1||!Array.isArray(manifest.files)||!manifest.files.length)throw Error('データ一覧の形式が不正です。');
  const seen=new Set();
  for(const f of manifest.files){const url=new URL(f.path,BASE);if(url.origin!==BASE.origin||!url.pathname.startsWith(BASE.pathname)||url.search||url.hash||seen.has(url.pathname)||!/^([a-f0-9]{64})$/.test(f.sha256)||!Number.isSafeInteger(f.size)||f.size<0)throw Error('データ一覧を確認してください。');seen.add(url.pathname);}
+ if(manifest.codeBundle){
+  const b=manifest.codeBundle;
+  if(!/^[a-f0-9]{64}$/.test(manifest.revision)||b.path!=='data-release/code-'+manifest.revision+'.json'||
+    !/^[a-f0-9]{64}$/.test(b.sha256)||!Number.isSafeInteger(b.size)||b.size<1||b.size>32*1024*1024)
+    throw Error('予備データ一覧の形式を確認してください。');
+ }
  return manifest;
+}
+async function sameBytes(bytes,file){
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+ return bytes.byteLength===file.size&&hash===file.sha256;
+}
+function codeMime(path){
+ const ext=path.split('.').pop().toLowerCase();
+ return {js:'application/javascript; charset=utf-8',css:'text/css; charset=utf-8',html:'text/html; charset=utf-8',json:'application/json; charset=utf-8',webmanifest:'application/manifest+json; charset=utf-8',svg:'image/svg+xml'}[ext]||null;
+}
+async function loadVerifiedCodeBundle(manifest){
+ // Unique revision URL avoids older copies at the ordinary asset paths.
+ const meta=manifest.codeBundle;
+ const response=await fetchVerifiedAsset(meta);
+ const bundle=await response.json();
+ if(bundle.schema!==1||bundle.revision!==manifest.revision||!bundle.files||typeof bundle.files!=='object')
+  throw Error('予備データ一覧の内容が正しくありません。');
+ return bundle.files;
+}
+async function recoverCodeAsset(f,getBundle){
+ const mime=codeMime(f.path);
+ if(!mime)return null;
+ const files=await getBundle();
+ if(!files||!Object.hasOwn(files,f.path)||typeof files[f.path]!=='string')return null;
+ const bytes=Uint8Array.from(atob(files[f.path]),c=>c.charCodeAt(0));
+ if(!await sameBytes(bytes,f))return null;
+ return new Response(bytes,{status:200,headers:{'Content-Type':mime}});
 }
 async function fetchVerifiedAsset(f){
  for(let attempt=0;attempt<3;attempt++){
@@ -29,8 +61,7 @@ async function fetchVerifiedAsset(f){
   const r=await fetch(url,{cache:'no-store'});
   if(!r.ok||r.type==='opaque'){if(r.status===404&&attempt<2)continue;const e=Error(f.path+' を取得できませんでした（HTTP '+r.status+'）。公開先のファイルを確認してください。');e.assetMismatch=true;throw e;}
   const bytes=await r.arrayBuffer();
-  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
-  if(bytes.byteLength!==f.size||hash!==f.sha256)continue;
+  if(!await sameBytes(bytes,f))continue;
   const headers=new Headers(r.headers);headers.delete('content-encoding');headers.delete('content-length');
   return new Response(bytes,{status:200,headers});
  }
@@ -55,13 +86,23 @@ async function download(send){
 }
 async function downloadRelease(manifest,send){
  const cache=await caches.open(DATA),total=manifest.files.reduce((n,f)=>n+f.size,0);
- let done=0,downloaded=0,reused=0;
+ let done=0,downloaded=0,reused=0,codeBundlePromise=null;
+ const getBundle=()=>codeBundlePromise|| (codeBundlePromise=loadVerifiedCodeBundle(manifest));
  for(const f of manifest.files){
   const requestKey=blobKey(f.sha256);
   if(await cache.match(requestKey)){reused++;done+=f.size;}
   else{
    send({type:'progress',done,total,file:f.path,downloaded,reused});
-   const verified=await fetchVerifiedAsset(f);
+   let verified;
+   try{verified=await fetchVerifiedAsset(f);}
+   catch(e){
+    // A genuine code mismatch gets a second, independently versioned source
+    // of the expected bytes. Never silently accept the wrong published code.
+    if(!e.assetMismatch||!manifest.codeBundle||!codeMime(f.path))throw e;
+    send({type:'recovering-code',file:f.path});
+    try{verified=await recoverCodeAsset(f,getBundle);}catch{throw e;}
+    if(!verified)throw e;
+   }
    await cache.put(requestKey,verified);done+=f.size;downloaded++;
   }
   send({type:'progress',done,total,file:f.path,downloaded,reused});

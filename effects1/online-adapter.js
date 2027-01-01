@@ -246,7 +246,7 @@
         lastAnimation=event.sequence;
         if(event.playedAt && Date.now()-event.playedAt>15000)continue;
 
-        if(event.actor!==seat && !(host&&!G.players[event.actor].human))
+        if(event.fanfareReplay ? event.driver!==seat : event.actor!==seat && !(host&&!G.players[event.actor].human))
           window.DAISHUGO_PLAY_ONLINE_ANIMATION?.(event.card,event.below);
       }
 
@@ -407,7 +407,7 @@
     return (
       (resolving && host) ||
       (b.resultPresentation?.active && b.resultPresentation.driver===seat) ||
-      (b.pendingPortraitEntry ? b.pendingPortraitEntry.driver === seat : b.pendingMashiroEntry ? b.pendingMashiroEntry.driver === seat : b.pendingHachiwareEntry ? b.pendingHachiwareEntry.driver === seat : b.pendingGrimnirEntry ? b.pendingGrimnirEntry.driver === seat : b.pendingFatalisEntry ? b.pendingFatalisEntry.driver === seat : b.pendingMarvelEntry ? b.pendingMarvelEntry.driver === seat : b.pendingFrierenEntry ? b.pendingFrierenEntry.driver === seat : b.pendingBocchiEntry ? b.pendingBocchiEntry.driver === seat : b.pendingPantherEntry ? b.pendingPantherEntry.driver === seat : b.pendingInfinityEntry ? b.pendingInfinityEntry.driver === seat : b.pendingMagnetoEntry ? b.pendingMagnetoEntry.driver === seat : b.pendingShikiEntry ? b.pendingShikiEntry.driver === seat : b.pendingConanEntry ? b.pendingConanEntry.driver === seat : b.pendingLemonChains ? b.pendingLemonChains.driver === seat : b.pendingHomuraRewind ? b.pendingHomuraRewind.driver === seat : b.pendingExcelChoice ? b.pendingExcelChoice.owner === seat : b.current === seat) ||
+      (b.pendingGasEntry ? b.pendingGasEntry.driver === seat : b.pendingPortraitEntry ? b.pendingPortraitEntry.driver === seat : b.pendingMashiroEntry ? b.pendingMashiroEntry.driver === seat : b.pendingHachiwareEntry ? b.pendingHachiwareEntry.driver === seat : b.pendingGrimnirEntry ? b.pendingGrimnirEntry.driver === seat : b.pendingFatalisEntry ? b.pendingFatalisEntry.driver === seat : b.pendingMarvelEntry ? b.pendingMarvelEntry.driver === seat : b.pendingFrierenEntry ? b.pendingFrierenEntry.driver === seat : b.pendingBocchiEntry ? b.pendingBocchiEntry.driver === seat : b.pendingPantherEntry ? b.pendingPantherEntry.driver === seat : b.pendingInfinityEntry ? b.pendingInfinityEntry.driver === seat : b.pendingMagnetoEntry ? b.pendingMagnetoEntry.driver === seat : b.pendingShikiEntry ? b.pendingShikiEntry.driver === seat : b.pendingConanEntry ? b.pendingConanEntry.driver === seat : b.pendingLemonChains ? b.pendingLemonChains.driver === seat : b.pendingHomuraRewind ? b.pendingHomuraRewind.driver === seat : b.pendingExcelChoice ? b.pendingExcelChoice.owner === seat : b.current === seat) ||
       (host && !b.players[b.pendingExcelChoice?.owner ?? b.current].human)
     );
   }
