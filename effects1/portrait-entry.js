@@ -3,12 +3,14 @@
   'use strict';
   const scenes=Object.freeze({
     aerith:{name:'エアリス',imageSrc:'./effects4/aerith-entry.webp',audioSrc:'./effects4/aerith-entry.m4a',audioLength:5576,duration:6000},
-    father:{name:'お父様',imageSrc:'./effects4/father-entry.webp',audioSrc:'./effects4/father-entry.mp3',audioLength:3056,duration:4000}
+    father:{name:'お父様',imageSrc:'./effects4/father-entry.webp',audioSrc:'./effects4/father-entry.mp3',audioLength:3056,duration:4000},
+    arkveld:{name:'アルシュベルド',audioSrc:'./effects4/arkveld-roar.m4a',audioLength:5864,duration:6000}
   });
   let scene=null,seen=null;
   function stop(){
     const s=scene;if(!s)return;scene=null;
     if(s.timer!=null)clearTimeout(s.timer);
+    s.stopAnimation?.();
     if(s.audio){try{s.audio.pause();s.audio.currentTime=0;}catch{}}
     s.layer.remove();
   }
@@ -20,9 +22,11 @@
     const duration=e.duration||cfg.duration,offset=Math.max(0,duration-(e.endsAt-Date.now()));
     const layer=document.createElement('div');layer.id='portraitEntryScene';layer.className='portrait-entry';
     layer.dataset.eventId=e.id;layer.setAttribute('role','status');layer.setAttribute('aria-label',name+'登場演出：試合停止中');
-    const image=document.createElement('img');image.className='portrait-entry-image';image.alt=name;image.src=imageSrc;layer.appendChild(image);
+    if(imageSrc){const image=document.createElement('img');image.className='portrait-entry-image';image.alt=name;image.src=imageSrc;layer.appendChild(image);}
+    else layer.className+=' arkveld-entry';
     document.body.appendChild(layer);
     const s={id:e.id,layer,audio:null,timer:null};scene=s;
+    if(e.kind==='arkveld'){try{s.stopAnimation=window.startArkveldVisual?.(layer,e);}catch(err){console.warn('Arkveld visual:',err);}}
     if(offset<audioLength){
       try{
         const a=new Audio(audioSrc);s.audio=a;a.preload='auto';a.volume=1;

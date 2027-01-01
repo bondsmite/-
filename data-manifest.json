@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": "a005267dc664711abe6856067496824799fe29fd99acf29c9f56a7e7c8d5c699",
+  "revision": "23b9ffe82724b5db31dbe1ad45f80b0963f400ebb908fad6d2d7877d86a7d6f2",
   "files": [
     {
       "path": "effects1/allmight-effect.css",
@@ -16,6 +16,11 @@
       "path": "effects1/arceus-entry.js",
       "size": 3694,
       "sha256": "d28a24a221cc55a123170e084ab53ab45bdea9e6282c83078cb65d37ad919973"
+    },
+    {
+      "path": "effects1/arkveld-entry.js",
+      "size": 7770,
+      "sha256": "79e0a8b8972ecc923e2560503fe95deb619f8294d0412e4a82d6cc422ecd5b0a"
     },
     {
       "path": "effects1/ava-entry.js",
@@ -104,8 +109,8 @@
     },
     {
       "path": "effects1/game-engine.js",
-      "size": 419657,
-      "sha256": "07258a7144fc22398e0205920ea84c3c1aff56df92830f3fb4df9d2e17eed388"
+      "size": 420768,
+      "sha256": "b2026278e933ce7283087a00bf1cb6105949af4d7ee5a5bfaec1a12258e7b0d5"
     },
     {
       "path": "effects1/gas-entry.css",
@@ -274,18 +279,18 @@
     },
     {
       "path": "effects1/portrait-entry.css",
-      "size": 514,
-      "sha256": "efc01ed7b2331b9d9ecfba83a2d51a53055f8a73fc6891decc8a50267e5b7b26"
+      "size": 778,
+      "sha256": "d45ef7b117a6e73f333e881ba5eaffc11377f3e563915fb897c9052763d30f58"
     },
     {
       "path": "effects1/portrait-entry.js",
-      "size": 2231,
-      "sha256": "9a98f44fb81e56990d70296161d7f215c606caea6b3e6f305217eaa06f83d200"
+      "size": 2563,
+      "sha256": "e391b54afa935969ff94d724b20afd1b5295d39c473ae4593a2e7a3c55cb1e63"
     },
     {
       "path": "effects1/reliable-audio.js",
-      "size": 9813,
-      "sha256": "76d2c9651c76e0c3f28dc8973da9c77ca1e095b586980ec0a832586b96ba13ca"
+      "size": 9844,
+      "sha256": "f3c751a23af53b9763dfd4e708a9f9043ced007402b30d89e28c4d8d33b840d0"
     },
     {
       "path": "effects1/sailor-details.js",
@@ -541,6 +546,16 @@
       "path": "effects4/aerith-entry.webp",
       "size": 18796,
       "sha256": "b1ce783463661ea44a2e4d45cd44d9acaefbbceacc890ef393f64abff82b0bc2"
+    },
+    {
+      "path": "effects4/arkveld-bgm.mp3",
+      "size": 5176415,
+      "sha256": "b86ccf4f76f7dc87d3aa7c76a328f561bdc8b78911f7727023cbbfe62cfc7e46"
+    },
+    {
+      "path": "effects4/arkveld-roar.m4a",
+      "size": 144020,
+      "sha256": "e35a81e9684da37766b15e9c184325d03e562ba218b576a1ad81a9170b445a1f"
     },
     {
       "path": "effects4/black-panther-entry.mp3",
@@ -949,8 +964,8 @@
     },
     {
       "path": "index.html",
-      "size": 57226,
-      "sha256": "259bae65805b82c3711449a39e3e9d3cef59b076a4348a71a8decfa418fee46c"
+      "size": 57271,
+      "sha256": "a02d598ecba4f7d38e1dfe82c48674822ec02c647119163a7d1536aaffa63089"
     },
     {
       "path": "manifest.webmanifest",
@@ -959,13 +974,13 @@
     },
     {
       "path": "online-mode-4.html",
-      "size": 55309,
-      "sha256": "8c6b77f896641c755109ec3d67abcb890c351a575db596655de4516df38e2a3d"
+      "size": 55354,
+      "sha256": "7a57b46cd8be0d5140ca11cdf9f9475e540410158e759d0e7338736ebba73499"
     },
     {
       "path": "online-mode.html",
-      "size": 54980,
-      "sha256": "e6f46940b106fdc200098bce304c0a7074c73654e66b9e3d998fa089de89b71b"
+      "size": 55025,
+      "sha256": "e23c2c6793658d41ed89c5c9932b2b996624914368614dbec247869ad551012e"
     },
     {
       "path": "pwa/app-icon-180.png",

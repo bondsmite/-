@@ -4009,7 +4009,7 @@ function doPlay(pi, idx, spellId = null, effectPlay = false) {
 }
 function continueFollowerPlay(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay,pantherShown,frierenShown,marvelShown,fatalisShown,grimnirShown,hachiwareShown,mashiroShown,portraitShown}={}){
   const p=G.players[pi];
-  if(!portraitShown&&(c.name==='エアリス'||c.name==='お父様')){
+  if(!portraitShown&&(c.name==='エアリス'||c.name==='お父様'||(c.name==='アルシュベルド'&&arkveldFanfareReady(p)))){
     queuePortraitEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay});return true;
   }
   if(c.name==='ましろ'&&!mashiroShown){
@@ -8627,12 +8627,14 @@ function grimnirPlan(p,c){
 }
 // Share the same hand-spell eligibility between the cut-in and the fanfare.
 function hachiwareFanfareSpells(p){return p.hand.filter(x=>x.kind==='spell');}
+// The cut-in and actual effect use precisely the same original-number condition.
+function arkveldFanfareReady(p){return [1,2,3,4,5,6,7].every(n=>p.grave.some(x=>isDragon(x)&&Number(x.sunrakuOriginalNumber||originalCard(x).number)===n));}
 function resolveJanuaryFanfare(pi,c){
  const p=G.players[pi];
  const choose=(stage,cards,min=1,max=1,extra={})=>{if(cards.length>=min&&cards.length)beginExcelChoice({owner:pi,actor:pi,source:c.name,stage,ids:cards.map(x=>x.id),min,max:Math.min(max,cards.length),...extra});};
  switch(c.name){
  case 'アルシュベルド':
-   if([1,2,3,4,5,6,7].every(n=>p.grave.some(x=>isDragon(x)&&Number(x.sunrakuOriginalNumber||originalCard(x).number)===n))){
+   if(arkveldFanfareReady(p)){
      applyNumberChange({source:c.name,value:7,priority:0,cardIds:[c.id]});log(c.name+'：数字7に変化し、場を流します。');flow(pi);G.flowResumeSeat=G.current;
    }return true;
  case 'ハク':choose('hakuReturn',p.grave.filter(x=>isDragon(x)&&Number(originalCard(x).cost)>=2));return true;
@@ -8754,7 +8756,7 @@ function syncFatalisMusic(){
   // On reconnect do not resurrect Fatalis over a newer character theme.
   const newerThemes=new Set(['佐野万次郎','大魔王ゾーマ','ともだち','アルセウス','ガス人間','竈門炭治郎','江戸川コナン','セーラームーン','後藤ひとり','シキ','リブラ','ましろ','エアリス']);
   if((G.playEvents||[]).some(e=>e.playedAt>song.startedAt&&newerThemes.has(e.card?.name))||
-    [G.bocchiBgmEvent,G.shikiSong,G.libraSong,G.mashiroBgmEvent,G.aerithBgmEvent].some(x=>x?.startedAt>song.startedAt))return;
+    [G.bocchiBgmEvent,G.shikiSong,G.libraSong,G.mashiroBgmEvent,G.aerithBgmEvent,G.arkveldBgmEvent].some(x=>x?.startedAt>song.startedAt))return;
   try{startCharacterBgm(FATALIS_BGM_SOURCE,{resumeAt:elapsed/1000});}catch(err){console.warn('Fatalis BGM:',err);}
 }
 function syncFatalisEntry(){
@@ -8960,7 +8962,7 @@ function syncMashiroMusic(){
   // A rejoining client must not restart an old theme over a newer one.
   const newerThemes=new Set(['佐野万次郎','大魔王ゾーマ','ともだち','アルセウス','ガス人間','竈門炭治郎','江戸川コナン','セーラームーン','後藤ひとり','シキ','リブラ','ミラボレアス','エアリス']);
   if((G.playEvents||[]).some(e=>e.playedAt>song.startedAt&&newerThemes.has(e.card?.name))||
-    [G.fatalisBgmEvent,G.bocchiBgmEvent,G.shikiSong,G.libraSong,G.aerithBgmEvent].some(x=>x?.startedAt>song.startedAt))return;
+    [G.fatalisBgmEvent,G.bocchiBgmEvent,G.shikiSong,G.libraSong,G.aerithBgmEvent,G.arkveldBgmEvent].some(x=>x?.startedAt>song.startedAt))return;
   try{startCharacterBgm(MASHIRO_BGM_SOURCE,{resumeAt:elapsed/1000});}catch(err){console.warn('Mashiro BGM:',err);}
 }
 function syncMashiroEntry(){
@@ -8994,15 +8996,17 @@ function finishMashiroEntry(id){
   afterAction(e.owner);notifyGameChanged();return true;
 }
 
-// Shared portrait cut-ins: the match driver owns the authoritative deadline.
-// Aerith's voice leads to a one-shot character theme; Father resumes the
-// interrupted music without changing either card's existing fanfare.
+// Shared timed cut-ins: the match driver owns the authoritative deadline.
+// Aerith and Arkveld lead to a one-shot character theme; Father resumes
+// the interrupted music. All fanfares retain their existing rules.
 const PORTRAIT_ENTRIES=Object.freeze({
   aerith:{name:'エアリス',duration:6000},
-  father:{name:'お父様',duration:4000}
+  father:{name:'お父様',duration:4000},
+  arkveld:{name:'アルシュベルド',duration:6000}
 });
 const AERITH_BGM_MS=265665,AERITH_BGM_SOURCE='./effects4/aerith-bgm.mp3';
-let portraitTimer=null,portraitTimerId=null,portraitMusicHold=null,lastAerithBgmId=null;
+const ARKVELD_BGM_MS=301009,ARKVELD_BGM_SOURCE='./effects4/arkveld-bgm.mp3';
+let portraitTimer=null,portraitTimerId=null,portraitMusicHold=null,lastAerithBgmId=null,lastArkveldBgmId=null;
 function clearPortraitEntry(){
   if(portraitTimer!==null)clearTimeout(portraitTimer);
   portraitTimer=null;portraitTimerId=null;
@@ -9011,23 +9015,23 @@ function clearPortraitEntry(){
 function resetPortraitEntry(){
   clearPortraitEntry();
   portraitMusicHold?.release?.(false);portraitMusicHold=null;
-  if(zomaBgmSession?.source===AERITH_BGM_SOURCE)cancelZomaBgm();
-  if(G){delete G.pendingPortraitEntry;delete G.aerithBgmEvent;}
+  if([AERITH_BGM_SOURCE,ARKVELD_BGM_SOURCE].includes(zomaBgmSession?.source))cancelZomaBgm();
+  if(G){delete G.pendingPortraitEntry;delete G.aerithBgmEvent;delete G.arkveldBgmEvent;}
 }
 function queuePortraitEntry(pi,c,continuation){
-  const kind=c.name==='エアリス'?'aerith':'father',cfg=PORTRAIT_ENTRIES[kind];
+  const kind=c.name==='エアリス'?'aerith':c.name==='アルシュベルド'?'arkveld':'father',cfg=PORTRAIT_ENTRIES[kind];
   const serial=G.portraitEntrySerial=(G.portraitEntrySerial||0)+1;
   G.pendingPortraitEntry={id:String(G.matchId)+':portrait:'+serial,kind,owner:pi,driver:activeHumanSeat(),
     cardId:c.id,continuation,duration:cfg.duration,endsAt:Date.now()+cfg.duration};
   locked=true;G.actionLocked=true;selected=selectedSpell=previewHandId=null;
-  log(cfg.name+'：登場演出のため試合を'+(cfg.duration/1000)+'秒間停止します。');
+  log(cfg.name+'：'+(kind==='arkveld'?'効果発動演出':'登場演出')+'のため試合を'+(cfg.duration/1000)+'秒間停止します。');
   closeCardZoom();render();
 }
 function syncPortraitMusic(){
   const live=G?.pendingPortraitEntry;
   if(!G||G.winner){
     if(portraitMusicHold){portraitMusicHold.release?.(false);portraitMusicHold=null;}
-    if(zomaBgmSession?.source===AERITH_BGM_SOURCE)cancelZomaBgm();
+    if([AERITH_BGM_SOURCE,ARKVELD_BGM_SOURCE].includes(zomaBgmSession?.source))cancelZomaBgm();
     return;
   }
   if(live){
@@ -9037,18 +9041,23 @@ function syncPortraitMusic(){
     }
     return;
   }
-  const song=G.aerithBgmEvent;
+  const songs=[{kind:'aerith',event:G.aerithBgmEvent,source:AERITH_BGM_SOURCE,length:AERITH_BGM_MS},
+    {kind:'arkveld',event:G.arkveldBgmEvent,source:ARKVELD_BGM_SOURCE,length:ARKVELD_BGM_MS}]
+    .filter(x=>x.event).sort((a,b)=>b.event.startedAt-a.event.startedAt);
+  const latest=songs[0],song=latest?.event;
   const hold=portraitMusicHold;portraitMusicHold=null;
-  // Resume the interrupted music after Father's voice, but replace it for Aerith.
-  if(hold)hold.release?.(hold.match===G.matchId&&song?.id!==hold.id);
-  if(!song||song.id===lastAerithBgmId)return;
-  lastAerithBgmId=song.id;
+  // Father has no new song; completed Aerith/Arkveld cut-ins replace the held music.
+  if(hold)hold.release?.(hold.match===G.matchId&&!songs.some(x=>x.event.id===hold.id));
+  if(!song)return;
+  const arkveld=latest.kind==='arkveld';
+  if(song.id===(arkveld?lastArkveldBgmId:lastAerithBgmId))return;
+  if(arkveld)lastArkveldBgmId=song.id;else lastAerithBgmId=song.id;
   const elapsed=Math.max(0,Date.now()-song.startedAt);
-  if(elapsed>=AERITH_BGM_MS)return;
+  if(elapsed>=latest.length)return;
   const newerThemes=new Set(['佐野万次郎','大魔王ゾーマ','ともだち','アルセウス','ガス人間','竈門炭治郎','江戸川コナン','セーラームーン','後藤ひとり','シキ','リブラ','ミラボレアス','ましろ']);
   if((G.playEvents||[]).some(e=>e.playedAt>song.startedAt&&newerThemes.has(e.card?.name))||
     [G.fatalisBgmEvent,G.bocchiBgmEvent,G.shikiSong,G.libraSong,G.mashiroBgmEvent].some(x=>x?.startedAt>song.startedAt))return;
-  try{startCharacterBgm(AERITH_BGM_SOURCE,{resumeAt:elapsed/1000});}catch(err){console.warn('Aerith BGM:',err);}
+  try{startCharacterBgm(latest.source,{resumeAt:elapsed/1000});}catch(err){console.warn(latest.kind+' BGM:',err);}
 }
 function syncPortraitEntry(){
   const e=G?.pendingPortraitEntry;
@@ -9075,6 +9084,7 @@ function finishPortraitEntry(id){
   const entry=G.field.find(x=>x.player===e.owner&&x.card.id===e.cardId&&x.card.name===cfg?.name);
   delete G.pendingPortraitEntry;clearPortraitEntry();locked=false;G.actionLocked=false;
   if(entry&&e.kind==='aerith')G.aerithBgmEvent={id:e.id,startedAt:Date.now()};
+  if(entry&&e.kind==='arkveld'&&arkveldFanfareReady(G.players[e.owner]))G.arkveldBgmEvent={id:e.id,startedAt:Date.now()};
   syncPortraitMusic();
   if(entry)continueFollowerPlay(e.owner,entry.card,{...e.continuation,portraitShown:true});
   afterAction(e.owner);notifyGameChanged();return true;
