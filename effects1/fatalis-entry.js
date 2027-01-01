@@ -43,7 +43,6 @@
     layer.id='fatalisEntryScene';layer.dataset.eventId=e.id;layer.setAttribute('role','status');layer.setAttribute('aria-label','ミラボレアス登場演出：試合停止中');
     const canvas=make(layer,'canvas','fatalis-fire-canvas');canvas.setAttribute('aria-hidden','true');
     const halo=make(layer,'div','fatalis-halo');halo.setAttribute('aria-hidden','true');
-    const title=make(layer,'div','fatalis-title');title.textContent='ミラボレアス';
     const s={id:e.id,layer,canvas,frame:null,audio:null};scene=s;
     const duration=e.duration||5000,roarMS=e.roarDuration||3000;
     const time=()=>clamp(duration-(e.endsAt-Date.now()),0,duration);
@@ -65,16 +64,17 @@
       const t=time(),w=layer.clientWidth||innerWidth,h=layer.clientHeight||innerHeight;
       // Retain the actual field position even when render() replaces cards on a remote client.
       const field=document.getElementById('field'),card=Array.from(field?.querySelectorAll('.card[data-id]')||[]).find(n=>n.dataset.id===e.cardId);
-      let b=coords(field,layer);
+      const intro=t<roarMS;
+      // Keep the roar near the played card; the breath fills the entire viewport.
+      let b=intro?coords(field,layer):{x:0,y:0,w,h};
       if(!b)b={x:w*.07,y:h*.27,w:w*.86,h:h*.43};
       const top=clamp(b.y,0,h),left=clamp(b.x,0,w),right=clamp(b.x+b.w,0,w),bottom=clamp(b.y+b.h,0,h);
       b={x:left,y:top,w:Math.max(1,right-left),h:Math.max(1,bottom-top)};
       const a=coords(card,layer),cx=clamp(a?a.x+a.w/2:b.x+b.w*.12,b.x,b.x+b.w),cy=clamp(a?a.y+a.h*.52:b.y+b.h*.50,b.y,b.y+b.h);
-      const intro=t<roarMS,after=Math.max(0,t-roarMS),u=clamp(after/(duration-roarMS)),fade=1-smooth((u-.79)/.21);
+      const after=Math.max(0,t-roarMS),u=clamp(after/(duration-roarMS)),fade=1-smooth((u-.79)/.21);
       layer.dataset.phase=intro?'roar':'fire';
       if(!intro&&s.audio){try{s.audio.pause();}catch{}s.audio=null;}
       Object.assign(halo.style,{left:cx+'px',top:cy+'px',width:Math.max(65,(a?.w||80)*2.2)+'px',height:Math.max(75,(a?.h||80)*2.2)+'px',opacity:String(intro?smooth(t/400)*(.50+.28*Math.sin(t/210)**2)*(1-smooth((t-2650)/350)):0)});
-      title.style.opacity=String(intro?smooth(t/350)*(1-smooth((t-2400)/600)):0);
       if(ctx){
         // Cap pixel density for mobile; particle count and draw cost are bounded.
         if(w!==oldW||h!==oldH){oldW=w;oldH=h;scale=Math.min(devicePixelRatio||1,1.65);canvas.width=Math.ceil(w*scale);canvas.height=Math.ceil(h*scale);ctx.setTransform(scale,0,0,scale,0,0);}
@@ -91,7 +91,7 @@
           ctx.globalAlpha=1;
         }else{
           const rise=smooth(after/330),power=rise*fade;
-          // A hot wave floods the rectangular battlefield; keep the hand and HUD distinguishable.
+          // A hot wave floods the entire game screen, including the hand and HUD.
           ctx.fillStyle='rgba(54,4,0,'+(power*.19)+')';ctx.fillRect(0,0,w,h);
           ctx.save();ctx.beginPath();ctx.rect(b.x,b.y,b.w,b.h);ctx.clip();
           const reach=smooth(after/900);

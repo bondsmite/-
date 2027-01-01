@@ -546,6 +546,7 @@ function newGame() {
   clearFrierenEntry();
   clearMarvelEntry();
   resetFatalisEntry();
+  resetGrimnirEntry();
   clearBocchiEntry(false);
   stopDeckBuilderBgm(true,false);
   clearShikiScene();
@@ -949,12 +950,13 @@ function canPlayBase(c, p, candidateTop=null) {
   return false;
 }
 function render() {
-  if(!G){clearMagnetoEntry();clearInfinityEntry(false);clearPantherEntry(false);clearBocchiEntry(false);clearFrierenEntry();clearMarvelEntry();clearFatalisEntry();}
+  if(!G){clearMagnetoEntry();clearInfinityEntry(false);clearPantherEntry(false);clearBocchiEntry(false);clearFrierenEntry();clearMarvelEntry();clearFatalisEntry();clearGrimnirEntry();}
   syncShikiPresentation();
   syncLibraPresentation();
   if(G?.winner)doomReview();
   syncBocchiEntry();
   syncFatalisMusic();
+  syncGrimnirMusic();
   syncGameBgmToDecks();
   if (!G) return;
   syncFollowerVoices();
@@ -1226,6 +1228,7 @@ function render() {
   syncFrierenEntry();
   syncMarvelEntry();
   syncFatalisEntry();
+  syncGrimnirEntry();
   notifyGameChanged();
 }
 let selectedMadokaId = null;
@@ -2050,7 +2053,7 @@ function playCard() {
     (locked || G?.initialLeadPending || window.DAISHUGO_ONLINE_ADAPTER?.busy)
   )
     return;
-  if (!G || G.winner || G.pendingExcelChoice || G.pendingSpellAnnouncement || G.pendingMagnetoEntry || G.pendingInfinityEntry || G.pendingPantherEntry || G.pendingBocchiEntry || G.pendingFrierenEntry || G.pendingMarvelEntry || G.pendingFatalisEntry) return;
+  if (!G || G.winner || G.pendingExcelChoice || G.pendingSpellAnnouncement || G.pendingMagnetoEntry || G.pendingInfinityEntry || G.pendingPantherEntry || G.pendingBocchiEntry || G.pendingFrierenEntry || G.pendingMarvelEntry || G.pendingFatalisEntry || G.pendingGrimnirEntry) return;
   if (sunrakuState) {
     document.getElementById("notice").textContent =
       "サンラクの効果処理中です。選択を完了してください。";
@@ -2233,7 +2236,7 @@ function stopGameBgms() {
   activeGameBgm = 0;
 }
 function playGameBgm(which) {
-  if(G?.pendingFatalisEntry||entryBgmPause||deckBuilderIsOpen())return;
+  if(G?.pendingFatalisEntry||G?.pendingGrimnirEntry||entryBgmPause||deckBuilderIsOpen())return;
   if(G?.shikiResolution || G?.pendingShikiEntry || (G?.pendingExcelChoice?.stage.startsWith('libra') && G.pendingExcelChoice.stage!=='libraSearch'))return;
   if(zomaBgmSession)return;
   if (!gameBgmEnabled) {
@@ -3693,7 +3696,7 @@ function playAllMightEffectSound() {
   }
 }
 function doPlay(pi, idx, spellId = null, effectPlay = false) {
-  if(G.pendingSpellAnnouncement||G.pendingMagnetoEntry||G.pendingInfinityEntry||G.pendingPantherEntry||G.pendingBocchiEntry||G.pendingFrierenEntry||G.pendingMarvelEntry||G.pendingFatalisEntry)return false;
+  if(G.pendingSpellAnnouncement||G.pendingMagnetoEntry||G.pendingInfinityEntry||G.pendingPantherEntry||G.pendingBocchiEntry||G.pendingFrierenEntry||G.pendingMarvelEntry||G.pendingFatalisEntry||G.pendingGrimnirEntry)return false;
   const announcingPlayer=G.players[pi], announcingCard=announcingPlayer?.hand[idx];
   const announcingSpell=announcingPlayer?.hand.find(x=>x.id===spellId);
   if(!announcingCard)return false;
@@ -3995,8 +3998,11 @@ function doPlay(pi, idx, spellId = null, effectPlay = false) {
   }
   return continueFollowerPlay(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay});
 }
-function continueFollowerPlay(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay,pantherShown,frierenShown,marvelShown,fatalisShown}={}){
+function continueFollowerPlay(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay,pantherShown,frierenShown,marvelShown,fatalisShown,grimnirShown}={}){
   const p=G.players[pi];
+  if(c.name==='グリームニル'&&!grimnirShown){
+    queueGrimnirEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay});return true;
+  }
   if(c.name==='ミラボレアス'&&!fatalisShown){
     queueFatalisEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay});return true;
   }
@@ -4592,7 +4598,7 @@ function pass() {
   } else afterAction(activeHumanSeat());
 }
 function doPass(pi) {
-  if(G.pendingMagnetoEntry||G.pendingInfinityEntry||G.pendingPantherEntry||G.pendingBocchiEntry||G.pendingFrierenEntry||G.pendingMarvelEntry||G.pendingFatalisEntry)return false;
+  if(G.pendingMagnetoEntry||G.pendingInfinityEntry||G.pendingPantherEntry||G.pendingBocchiEntry||G.pendingFrierenEntry||G.pendingMarvelEntry||G.pendingFatalisEntry||G.pendingGrimnirEntry)return false;
   let p = G.players[pi];
   if(p.human && G.field.length && G.players.some(x=>x.doomAI) && doomPower(G.field.at(-1).card)>=6){const stats=doomStats(p);stats.highPass=(stats.highPass||0)+1;}
   p.passed = true;
@@ -4610,7 +4616,7 @@ function doPass(pi) {
   return false;
 }
 function flow(flowPlayer) {
-  if(G.pendingBocchiEntry||G.pendingFrierenEntry||G.pendingMarvelEntry||G.pendingFatalisEntry)return;
+  if(G.pendingBocchiEntry||G.pendingFrierenEntry||G.pendingMarvelEntry||G.pendingFatalisEntry||G.pendingGrimnirEntry)return;
   const fairy=G.field.some(e=>e.player===flowPlayer && e.card.name==='ティンカーベル');
   const top=G.field.at(-1);
   const homura=top && top.player===flowPlayer && top.card.name==='暁美ほむら' && !top.card.homuraFlowDecided && !top.card.avaReturn ? top : null;
@@ -6345,6 +6351,7 @@ document.getElementById("returnMenuBtn").addEventListener("click", () => {
   clearFrierenEntry();
   clearMarvelEntry();
   resetFatalisEntry();
+  resetGrimnirEntry();
   clearBocchiEntry(false);
   stopDeckBuilderBgm(true,false);
   clearShikiScene();
@@ -7620,7 +7627,7 @@ function syncLemonChains(){
 }
 
 function recoverMatchMusic(){
-  if(G?.pendingFatalisEntry||entryBgmPause||deckBuilderIsOpen())return;
+  if(G?.pendingFatalisEntry||G?.pendingGrimnirEntry||entryBgmPause||deckBuilderIsOpen())return;
   if(G?.shikiResolution || G?.pendingShikiEntry || (G?.pendingExcelChoice?.stage.startsWith('libra') && G.pendingExcelChoice.stage!=='libraSearch'))return;
   if(document.hidden || !G || G.winner || !gameBgmEnabled || (!onlineMode && !gameStarted))return;
   const session=zomaBgmSession;
@@ -8591,6 +8598,12 @@ function destroyJanuaryDeck(p,card,source,actor){
   queueDestroyedTrigger(p,card,source,originalCard({name:source}).number);
   log(p.name+'：'+source+'で山札の「'+card.name+'」を破壊しました。');return true;
 }
+function grimnirPlan(p,c){
+  const draws=c.playedWithSpell?2:1;
+  const remaining=Math.max(0,p.deck.length-draws);
+  const triggered=remaining>=1&&remaining<=4;
+  return {draws,triggered,windCount:triggered?p.deck.slice(0,remaining).filter(x=>!isDestructionImmune(x)).length:0};
+}
 function resolveJanuaryFanfare(pi,c){
  const p=G.players[pi];
  const choose=(stage,cards,min=1,max=1,extra={})=>{if(cards.length>=min&&cards.length)beginExcelChoice({owner:pi,actor:pi,source:c.name,stage,ids:cards.map(x=>x.id),min,max:Math.min(max,cards.length),...extra});};
@@ -8619,8 +8632,9 @@ function resolveJanuaryFanfare(pi,c){
    if(spells.length>=5)choose('hachiwareSpells',spells,5,5);return true;
  }
  case 'グリームニル':{
-   drawCards(p,c.playedWithSpell?2:1);
-   if(p.deck.length>=1&&p.deck.length<=4){
+   const plan=grimnirPlan(p,c);
+   drawCards(p,plan.draws);
+   if(plan.triggered){
      let count=0;
      for(const x of [...p.deck].reverse())if(destroyJanuaryDeck(p,x,c.name,pi))count++;
      for(const op of G.players)if(op!==p&&count>0)for(const x of op.deck.slice(-count).reverse())destroyJanuaryDeck(op,x,c.name,pi);
@@ -8748,5 +8762,69 @@ function finishFatalisEntry(id){
     syncFatalisMusic();
     continueFollowerPlay(e.owner,entry.card,{...e.continuation,fatalisShown:true});
   }else syncFatalisMusic();
+  afterAction(e.owner);notifyGameChanged();return true;
+}
+
+
+// Grimnir's entry is a shared timed phase. Each sweep represents one actually
+// destructible card in its owner's deck after the ordinary 1/2-card draw.
+// The opponent effects use that same count, not the sum across all players.
+let grimnirTimer=null,grimnirTimerId=null,grimnirMusicHold=null;
+function clearGrimnirEntry(){
+  if(grimnirTimer!==null)clearTimeout(grimnirTimer);
+  grimnirTimer=null;grimnirTimerId=null;
+  window.stopGrimnirVisual?.();
+}
+function resetGrimnirEntry(){
+  clearGrimnirEntry();
+  grimnirMusicHold?.release?.(false);grimnirMusicHold=null;
+  if(G)delete G.pendingGrimnirEntry;
+}
+function queueGrimnirEntry(pi,c,continuation){
+  const plan=grimnirPlan(G.players[pi],c);
+  const duration=plan.triggered?8000:3000;
+  const serial=G.grimnirEntrySerial=(G.grimnirEntrySerial||0)+1;
+  G.pendingGrimnirEntry={id:String(G.matchId)+':grimnir:'+serial,owner:pi,driver:activeHumanSeat(),
+    cardId:c.id,continuation,kind:plan.triggered?'storm':'ring',windCount:plan.windCount,duration,endsAt:Date.now()+duration};
+  locked=true;G.actionLocked=true;selected=selectedSpell=previewHandId=null;
+  closeCardZoom();render();
+}
+function syncGrimnirMusic(){
+  const e=G?.pendingGrimnirEntry;
+  if(e&&!G.winner){
+    if(grimnirMusicHold?.id!==e.id){
+      grimnirMusicHold?.release?.(false);
+      grimnirMusicHold={id:e.id,match:G.matchId,release:window.pauseBattleMusicForEntry?.()};
+    }
+  }else if(grimnirMusicHold){
+    const hold=grimnirMusicHold;grimnirMusicHold=null;
+    hold.release?.(!!G&&!G.winner&&hold.match===G.matchId);
+  }
+}
+function syncGrimnirEntry(){
+  const e=G?.pendingGrimnirEntry;
+  if(!e||G.winner){clearGrimnirEntry();return;}
+  try{window.syncGrimnirVisual?.(e);}catch(err){console.warn('Grimnir visual:',err);window.stopGrimnirVisual?.();}
+  if(grimnirTimerId===e.id)return;
+  if(grimnirTimer!==null)clearTimeout(grimnirTimer);
+  grimnirTimerId=e.id;
+  const finish=()=>{
+    grimnirTimer=null;
+    if(G?.pendingGrimnirEntry?.id!==e.id||G.winner){clearGrimnirEntry();return;}
+    if(Date.now()<e.endsAt){grimnirTimer=setTimeout(finish,e.endsAt-Date.now());return;}
+    window.stopGrimnirVisual?.();
+    if(onlineMode&&activeHumanSeat()!==e.driver)return;
+    if(!finishGrimnirEntry(e.id))grimnirTimer=setTimeout(finish,80);
+  };
+  grimnirTimer=setTimeout(finish,Math.max(0,e.endsAt-Date.now()));
+}
+function finishGrimnirEntry(id){
+  const e=G?.pendingGrimnirEntry;
+  if(!e||e.id!==id||G.winner||Date.now()<e.endsAt)return false;
+  if(onlineMode&&(activeHumanSeat()!==e.driver||!canOperateEffect(e.driver)||!window.DAISHUGO_ONLINE_ADAPTER?.hasCommittedGrimnirEntry?.(id)))return false;
+  const entry=G.field.find(x=>x.player===e.owner&&x.card.id===e.cardId&&x.card.name==='グリームニル');
+  delete G.pendingGrimnirEntry;clearGrimnirEntry();locked=false;G.actionLocked=false;
+  syncGrimnirMusic();
+  if(entry)continueFollowerPlay(e.owner,entry.card,{...e.continuation,grimnirShown:true});
   afterAction(e.owner);notifyGameChanged();return true;
 }

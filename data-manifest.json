@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": "17aaaac0784596c99c23740805b67d26694f1ee803179a1258ef49a3c10eee4e",
+  "revision": "fab8a03d797f374d4353dab56f2b9ea9757c5782f7e911079fc77bf4ad20cb9d",
   "files": [
     {
       "path": "effects1/allmight-effect.css",
@@ -84,13 +84,13 @@
     },
     {
       "path": "effects1/fatalis-entry.css",
-      "size": 978,
-      "sha256": "8019b15cf0dccb770f1f5d1ebbe9073259ebf70dbe6173350d48978f5bdac6e5"
+      "size": 710,
+      "sha256": "084a458b6d3a05ac2346251cd0a0ee0cfc2a7b37a841326b70feea8a57797c97"
     },
     {
       "path": "effects1/fatalis-entry.js",
-      "size": 9973,
-      "sha256": "3d45070c3b64d8685a8f33f7331f56071a0220f160943cb9d307f6ec62126431"
+      "size": 9901,
+      "sha256": "1989d3e3db7b2f0eee4bcee2e152cd93b3672f0ba7feff633bdb8f66127d2fc4"
     },
     {
       "path": "effects1/frieren-entry.css",
@@ -104,8 +104,8 @@
     },
     {
       "path": "effects1/game-engine.js",
-      "size": 402750,
-      "sha256": "6f908b844904b37b1284ed3897e0086fd450946daa82b7ffa2afae4d5c7c79a4"
+      "size": 406444,
+      "sha256": "7b48e873a59440ef32908e0bf02fc51ba8136d80cd007ba8601d86ab894ff4a9"
     },
     {
       "path": "effects1/gas-entry.css",
@@ -116,6 +116,16 @@
       "path": "effects1/gas-entry.js",
       "size": 2475,
       "sha256": "01a0c7e8f917a31b7d975a8d5b3d3b18b290b12e66557bf436d8d45515cdc682"
+    },
+    {
+      "path": "effects1/grimnir-entry.css",
+      "size": 438,
+      "sha256": "76c42740e0aff3d57ea919c006295ea40c2cb1fe3a12618dad41d08beb16d74d"
+    },
+    {
+      "path": "effects1/grimnir-entry.js",
+      "size": 8438,
+      "sha256": "94713854c0a94560a2009cb607378ce29e19b8bdee2a4eba8d49789fbf12000d"
     },
     {
       "path": "effects1/hand-scroll.js",
@@ -219,8 +229,8 @@
     },
     {
       "path": "effects1/online-adapter.js",
-      "size": 27017,
-      "sha256": "f93ea47601b7d46810b8fc884aafdb326d1c5cb465a9d3f284e325f58e6e2d35"
+      "size": 27220,
+      "sha256": "a312a0d47e8ab016e61bb3085b6eea211a30ebbf3645dbf18d6f59c1454d17e2"
     },
     {
       "path": "effects1/online-animations.js",
@@ -244,8 +254,8 @@
     },
     {
       "path": "effects1/reliable-audio.js",
-      "size": 9475,
-      "sha256": "8eb37600d0cd95f9bde8afd475d44cff62cf03ab83cd0b21aa51695a6e6ad21f"
+      "size": 9507,
+      "sha256": "901e73857ceaa5028213d10e3744a43fd43d77dbe42440f0b5c77a51cff4f3c7"
     },
     {
       "path": "effects1/sailor-details.js",
@@ -578,6 +588,16 @@
       "sha256": "6200738a386bec0bce2c6ea8166e7d6b53649432dcd1a1d51e00c874364b8ad7"
     },
     {
+      "path": "effects4/grimnir-1.m4a",
+      "size": 65657,
+      "sha256": "22c87b629e1516f5928a8c2e5e242f309f5382415b8b775497fd33b41d3547b6"
+    },
+    {
+      "path": "effects4/grimnir-2.m4a",
+      "size": 187614,
+      "sha256": "bc63814d0b315809b925a2af459e5f006ddebda34fdfc4cbaf7fae2445bb2866"
+    },
+    {
       "path": "effects4/hinokami-fire.jpg",
       "size": 226977,
       "sha256": "6d23677f4c1c099a91fcd16d6b6d9dd494dbf5d60df00a8e61b4861c6c6f79e2"
@@ -849,8 +869,8 @@
     },
     {
       "path": "index.html",
-      "size": 56535,
-      "sha256": "9e8762ec4298a2e3dad6c090f9353df6f386e9276a08f58af352f18e5c4cb1ba"
+      "size": 56681,
+      "sha256": "98bbd99b977678aae0935462efcae4c4f9e85320d80a8d8fb8a195d4ba39105c"
     },
     {
       "path": "manifest.webmanifest",
@@ -859,13 +879,13 @@
     },
     {
       "path": "online-mode-4.html",
-      "size": 54612,
-      "sha256": "205e8dbd29c379e4da459ce914f86c79a61e0de55d17ed603b6f7445ed9dfc12"
+      "size": 54758,
+      "sha256": "5026cd1f15d12548a463a1a1806f4606cf36bc311ed67e9a08651c495160c51c"
     },
     {
       "path": "online-mode.html",
-      "size": 54283,
-      "sha256": "4eb889744ef409f82a7f6a600e67d43235f1f197de013869d3e4a8fbe08dd2cb"
+      "size": 54429,
+      "sha256": "c029030a029ce7625e82b4f1de55f3b0cd910e3b8f03bda372ddb634fa23ce5c"
     },
     {
       "path": "pwa/app-icon-180.png",

@@ -1,0 +1,4 @@
+/* Timed wind effects: the game engine owns the input lock and deadline. */
+.grimnir-entry{position:fixed;inset:0;z-index:1000015;overflow:hidden;pointer-events:auto;touch-action:none;user-select:none;background:transparent}
+.grimnir-wind-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(pointer:coarse) and (orientation:portrait){.grimnir-entry{position:absolute!important;width:100dvh;height:100dvw}}
