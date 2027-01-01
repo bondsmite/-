@@ -57,7 +57,7 @@
  const entryCues=[
    ...['saitama-punch.m4a','sailor-moon-voice.m4a','spiderman-entry.mp3','hulk-smash.mp3','doctor-doom-voice.mp3','gas-wish.mp3','kumagawa-voice.mp3','hoshino-ai-voice.mp3','lemon-chain.mp3','luxord-cards.mp3','light-yagami-plan.mp3','light-yagami-failed.mp3','madara-audio.mp3','sazae-voice.mp3','naruhodo-audio.mp3','madoka-entry.mp3',
        'nergigante-audio.mp3','tanjiro-hinokami.mp3','zenmai.mp3?v=2','tomodachi-voice.mp3',
-       'sano-inaiyona.mp3','rufus-entry.mp3','rufus-impact.mp3','daset-audio.mp3','thanos-snap.mp3','black-panther-entry.mp3','bocchi-entry.mp3','frieren-entry.mp3','iron-man-entry.mp3','green-goblin-entry.mp3','fatalis-roar.m4a','grimnir-1.m4a','grimnir-2.m4a','hachiware-entry.m4a']
+       'sano-inaiyona.mp3','rufus-entry.mp3','rufus-impact.mp3','daset-audio.mp3','thanos-snap.mp3','black-panther-entry.mp3','bocchi-entry.mp3','frieren-entry.mp3','iron-man-entry.mp3','green-goblin-entry.mp3','fatalis-roar.m4a','grimnir-1.m4a','grimnir-2.m4a','hachiware-entry.m4a','mashiro-entry.mp3']
        .map(name=>'./effects4/'+name),
    ...['captain-shield.mp3',
        'allmight-audio.mp3?v=2','ava-entry.m4a','surt-impact.mp3',
@@ -77,6 +77,7 @@
      image.src='./effects2/assets/'+name;
    }
    const pantherImage=new Image();pantherImage.src='./effects4/black-panther.png';
+   const mashiroImage=new Image();mashiroImage.src='./effects4/mashiro-entry.webp';
    const audioContext=resume();
    for(const path of entryCues){
      const url=new URL(path,document.baseURI).href;
@@ -91,7 +92,7 @@
   if(jobs.get(j.audio)!==j||j.decoding)return;
   const c=resume();if(!c){blocked(j);return;}j.decoding=true;
   return decoded(j.url).then(buffer=>{
-   if(/fatalis-bgm\.m4a/.test(j.url)||/(?:gas-ellie-bgm|conan-theme|arceus-battle|gurenge-bgm|zoma-bgm|tomodachi-bgm|sano-white-noise|wicked-spirit|solo-empty|online-normal|online-empty|victory|defeat)\.mp3/.test(j.url)){buffers.delete(j.url);readyBuffers.delete(j.url);}
+   if(/fatalis-bgm\.m4a/.test(j.url)||/(?:gas-ellie-bgm|conan-theme|arceus-battle|gurenge-bgm|zoma-bgm|tomodachi-bgm|sano-white-noise|mashiro-bgm|wicked-spirit|solo-empty|online-normal|online-empty|victory|defeat)\.mp3/.test(j.url)){buffers.delete(j.url);readyBuffers.delete(j.url);}
    if(jobs.get(j.audio)!==j||j.native)return;
    j.start=()=>{
     if(jobs.get(j.audio)!==j||j.node||j.native)return;

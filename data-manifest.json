@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": "7b9029a57b68fe9fb8152d820e9674c5fb18c02e16b8ff21ffd7af6c9fcef4d7",
+  "revision": "ec4da13c353672359ff7217cdd1744b3eed2f1ecae5061ac50a2f3d729bcd015",
   "files": [
     {
       "path": "effects1/allmight-effect.css",
@@ -44,8 +44,8 @@
     },
     {
       "path": "effects1/card-catalog.js",
-      "size": 81527,
-      "sha256": "13eed62597822288f26a2099bbe067a5da0737efe5914dcb7ed2923f158a169a"
+      "size": 81536,
+      "sha256": "f8b1e4b5e187f802b5aa9bda67a9e4f82514723665a2eab827592c7f0193c3fd"
     },
     {
       "path": "effects1/conan.css",
@@ -104,8 +104,8 @@
     },
     {
       "path": "effects1/game-engine.js",
-      "size": 409764,
-      "sha256": "8f76c9c7f6652b69bd7baf5fb250faf17cff8ba0350d22deaadd943613a3d17a"
+      "size": 414581,
+      "sha256": "00d16ad6e859fb926c8c8dcbafba07010bb21bb94c6117bb4d819dc35da2b330"
     },
     {
       "path": "effects1/gas-entry.css",
@@ -228,6 +228,16 @@
       "sha256": "f1e4f949ad471aa5d03b7e50efe1c8a115be19f19c321738e63c75244384a719"
     },
     {
+      "path": "effects1/mashiro-entry.css",
+      "size": 511,
+      "sha256": "9a80bd322a9ab5abdb53dea858f454d621fe01968ec16e63e165fc1ae36577be"
+    },
+    {
+      "path": "effects1/mashiro-entry.js",
+      "size": 1915,
+      "sha256": "4e2cd36eaaa87c5f69d7696e882adb669a7a79b58678bbfeeda8a6438925cf84"
+    },
+    {
       "path": "effects1/naruhodo-effect.css",
       "size": 633,
       "sha256": "7799cca9599a1c545a345d4d397dce8345747a95cd0e8104a2f4c05a48a1c45c"
@@ -239,8 +249,8 @@
     },
     {
       "path": "effects1/online-adapter.js",
-      "size": 27433,
-      "sha256": "9ea20c88427762afbd8865bfa410259d0ffd3effd767ac379b0253a31c2bdc9c"
+      "size": 27636,
+      "sha256": "51dd5bed1851e80b393dae5d6bd794621a03e2ba7be4020260ad5d2dd38b604d"
     },
     {
       "path": "effects1/online-animations.js",
@@ -264,8 +274,8 @@
     },
     {
       "path": "effects1/reliable-audio.js",
-      "size": 9529,
-      "sha256": "643684c87524df209cd3a692be7f01b7213a42e8ebcdd9d5e6d69bd4a768c6a5"
+      "size": 9645,
+      "sha256": "021605ad4fdb3e283d3b04f755eb037b4171bfe37a4623fef40af3aa6617cb80"
     },
     {
       "path": "effects1/sailor-details.js",
@@ -728,6 +738,21 @@
       "sha256": "d4e95d760c7db5f25d6a98d858ffd9eb826a755df426292f35786c39abcf7d0b"
     },
     {
+      "path": "effects4/mashiro-bgm.mp3",
+      "size": 4751663,
+      "sha256": "de8932e37e44e6f162b9779a96443e2129d90171ea3f41b5f578fc42058796c2"
+    },
+    {
+      "path": "effects4/mashiro-entry.mp3",
+      "size": 190102,
+      "sha256": "2872fda51e7f8b234b4a5bd0a10b7e1790afe874d162f06d0b4ed014e4771ae1"
+    },
+    {
+      "path": "effects4/mashiro-entry.webp",
+      "size": 133692,
+      "sha256": "45cb76644cfb6731f66ec1c72e2dda10b4fbcf95e77b458cf93a97b73e298cdf"
+    },
+    {
       "path": "effects4/naruhodo-audio.mp3",
       "size": 16938,
       "sha256": "78c13446a9bb79c30c8994d669410f0ef14dfaa8b65cbe780b013fac68ec06c9"
@@ -889,8 +914,8 @@
     },
     {
       "path": "index.html",
-      "size": 56909,
-      "sha256": "39494825fbe4c6b5e7c40eb467d1c89d1deb20334f7cd60b78b64b4b5e2cbdd3"
+      "size": 57054,
+      "sha256": "ebb24e9f47611c8e8c7be2614852454fd24162eb061da04229074d90f71fcddc"
     },
     {
       "path": "manifest.webmanifest",
@@ -899,13 +924,13 @@
     },
     {
       "path": "online-mode-4.html",
-      "size": 54988,
-      "sha256": "d6c7925966cc332a7f5f496410e76602e703376d33ad2745c8c667c33000b247"
+      "size": 55131,
+      "sha256": "ef92028f4f1c32940a6232ee8a530c110c9d2eff94b2d6db843bf159a0ad6eda"
     },
     {
       "path": "online-mode.html",
-      "size": 54659,
-      "sha256": "2ea154f12317efd1a4f086eb766717c84e938be1c1f9b9e2a06e808a55ab2c45"
+      "size": 54802,
+      "sha256": "80ae701c5d921f214306c6a08f472cfd65e05707ca9786006d63ac6f6bfd2d0a"
     },
     {
       "path": "pwa/app-icon-180.png",

@@ -548,6 +548,7 @@ function newGame() {
   resetFatalisEntry();
   resetGrimnirEntry();
   resetHachiwareEntry();
+  resetMashiroEntry();
   clearBocchiEntry(false);
   stopDeckBuilderBgm(true,false);
   clearShikiScene();
@@ -951,7 +952,7 @@ function canPlayBase(c, p, candidateTop=null) {
   return false;
 }
 function render() {
-  if(!G){clearMagnetoEntry();clearInfinityEntry(false);clearPantherEntry(false);clearBocchiEntry(false);clearFrierenEntry();clearMarvelEntry();clearFatalisEntry();clearGrimnirEntry();clearHachiwareEntry();}
+  if(!G){clearMagnetoEntry();clearInfinityEntry(false);clearPantherEntry(false);clearBocchiEntry(false);clearFrierenEntry();clearMarvelEntry();clearFatalisEntry();clearGrimnirEntry();clearHachiwareEntry();clearMashiroEntry();}
   syncShikiPresentation();
   syncLibraPresentation();
   if(G?.winner)doomReview();
@@ -959,6 +960,7 @@ function render() {
   syncFatalisMusic();
   syncGrimnirMusic();
   syncHachiwareMusic();
+  syncMashiroMusic();
   syncGameBgmToDecks();
   if (!G) return;
   syncFollowerVoices();
@@ -1232,6 +1234,7 @@ function render() {
   syncFatalisEntry();
   syncGrimnirEntry();
   syncHachiwareEntry();
+  syncMashiroEntry();
   notifyGameChanged();
 }
 let selectedMadokaId = null;
@@ -2056,7 +2059,7 @@ function playCard() {
     (locked || G?.initialLeadPending || window.DAISHUGO_ONLINE_ADAPTER?.busy)
   )
     return;
-  if (!G || G.winner || G.pendingExcelChoice || G.pendingSpellAnnouncement || G.pendingMagnetoEntry || G.pendingInfinityEntry || G.pendingPantherEntry || G.pendingBocchiEntry || G.pendingFrierenEntry || G.pendingMarvelEntry || G.pendingFatalisEntry || G.pendingGrimnirEntry || G.pendingHachiwareEntry) return;
+  if (!G || G.winner || G.pendingExcelChoice || G.pendingSpellAnnouncement || G.pendingMagnetoEntry || G.pendingInfinityEntry || G.pendingPantherEntry || G.pendingBocchiEntry || G.pendingFrierenEntry || G.pendingMarvelEntry || G.pendingFatalisEntry || G.pendingGrimnirEntry || G.pendingHachiwareEntry || G.pendingMashiroEntry) return;
   if (sunrakuState) {
     document.getElementById("notice").textContent =
       "サンラクの効果処理中です。選択を完了してください。";
@@ -2239,7 +2242,7 @@ function stopGameBgms() {
   activeGameBgm = 0;
 }
 function playGameBgm(which) {
-  if(G?.pendingFatalisEntry||G?.pendingGrimnirEntry||G?.pendingHachiwareEntry||entryBgmPause||deckBuilderIsOpen())return;
+  if(G?.pendingFatalisEntry||G?.pendingGrimnirEntry||G?.pendingHachiwareEntry||G?.pendingMashiroEntry||entryBgmPause||deckBuilderIsOpen())return;
   if(G?.shikiResolution || G?.pendingShikiEntry || (G?.pendingExcelChoice?.stage.startsWith('libra') && G.pendingExcelChoice.stage!=='libraSearch'))return;
   if(zomaBgmSession)return;
   if (!gameBgmEnabled) {
@@ -3699,7 +3702,7 @@ function playAllMightEffectSound() {
   }
 }
 function doPlay(pi, idx, spellId = null, effectPlay = false) {
-  if(G.pendingSpellAnnouncement||G.pendingMagnetoEntry||G.pendingInfinityEntry||G.pendingPantherEntry||G.pendingBocchiEntry||G.pendingFrierenEntry||G.pendingMarvelEntry||G.pendingFatalisEntry||G.pendingGrimnirEntry||G.pendingHachiwareEntry)return false;
+  if(G.pendingSpellAnnouncement||G.pendingMagnetoEntry||G.pendingInfinityEntry||G.pendingPantherEntry||G.pendingBocchiEntry||G.pendingFrierenEntry||G.pendingMarvelEntry||G.pendingFatalisEntry||G.pendingGrimnirEntry||G.pendingHachiwareEntry||G.pendingMashiroEntry)return false;
   const announcingPlayer=G.players[pi], announcingCard=announcingPlayer?.hand[idx];
   const announcingSpell=announcingPlayer?.hand.find(x=>x.id===spellId);
   if(!announcingCard)return false;
@@ -4001,9 +4004,12 @@ function doPlay(pi, idx, spellId = null, effectPlay = false) {
   }
   return continueFollowerPlay(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay});
 }
-function continueFollowerPlay(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay,pantherShown,frierenShown,marvelShown,fatalisShown,grimnirShown,hachiwareShown}={}){
+function continueFollowerPlay(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay,pantherShown,frierenShown,marvelShown,fatalisShown,grimnirShown,hachiwareShown,mashiroShown}={}){
   const p=G.players[pi];
-  if(c.name==='ハチワレ'&&!hachiwareShown){
+  if(c.name==='ましろ'&&!mashiroShown){
+    queueMashiroEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay});return true;
+  }
+  if(c.name==='ハチワレ'&&!hachiwareShown&&hachiwareFanfareSpells(p).length>=5){
     queueHachiwareEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay});return true;
   }
   if(c.name==='グリームニル'&&!grimnirShown){
@@ -4604,7 +4610,7 @@ function pass() {
   } else afterAction(activeHumanSeat());
 }
 function doPass(pi) {
-  if(G.pendingMagnetoEntry||G.pendingInfinityEntry||G.pendingPantherEntry||G.pendingBocchiEntry||G.pendingFrierenEntry||G.pendingMarvelEntry||G.pendingFatalisEntry||G.pendingGrimnirEntry||G.pendingHachiwareEntry)return false;
+  if(G.pendingMagnetoEntry||G.pendingInfinityEntry||G.pendingPantherEntry||G.pendingBocchiEntry||G.pendingFrierenEntry||G.pendingMarvelEntry||G.pendingFatalisEntry||G.pendingGrimnirEntry||G.pendingHachiwareEntry||G.pendingMashiroEntry)return false;
   let p = G.players[pi];
   if(p.human && G.field.length && G.players.some(x=>x.doomAI) && doomPower(G.field.at(-1).card)>=6){const stats=doomStats(p);stats.highPass=(stats.highPass||0)+1;}
   p.passed = true;
@@ -4622,7 +4628,7 @@ function doPass(pi) {
   return false;
 }
 function flow(flowPlayer) {
-  if(G.pendingBocchiEntry||G.pendingFrierenEntry||G.pendingMarvelEntry||G.pendingFatalisEntry||G.pendingGrimnirEntry||G.pendingHachiwareEntry)return;
+  if(G.pendingBocchiEntry||G.pendingFrierenEntry||G.pendingMarvelEntry||G.pendingFatalisEntry||G.pendingGrimnirEntry||G.pendingHachiwareEntry||G.pendingMashiroEntry)return;
   const fairy=G.field.some(e=>e.player===flowPlayer && e.card.name==='ティンカーベル');
   const top=G.field.at(-1);
   const homura=top && top.player===flowPlayer && top.card.name==='暁美ほむら' && !top.card.homuraFlowDecided && !top.card.avaReturn ? top : null;
@@ -6359,6 +6365,7 @@ document.getElementById("returnMenuBtn").addEventListener("click", () => {
   resetFatalisEntry();
   resetGrimnirEntry();
   resetHachiwareEntry();
+  resetMashiroEntry();
   clearBocchiEntry(false);
   stopDeckBuilderBgm(true,false);
   clearShikiScene();
@@ -7634,7 +7641,7 @@ function syncLemonChains(){
 }
 
 function recoverMatchMusic(){
-  if(G?.pendingFatalisEntry||G?.pendingGrimnirEntry||G?.pendingHachiwareEntry||entryBgmPause||deckBuilderIsOpen())return;
+  if(G?.pendingFatalisEntry||G?.pendingGrimnirEntry||G?.pendingHachiwareEntry||G?.pendingMashiroEntry||entryBgmPause||deckBuilderIsOpen())return;
   if(G?.shikiResolution || G?.pendingShikiEntry || (G?.pendingExcelChoice?.stage.startsWith('libra') && G.pendingExcelChoice.stage!=='libraSearch'))return;
   if(document.hidden || !G || G.winner || !gameBgmEnabled || (!onlineMode && !gameStarted))return;
   const session=zomaBgmSession;
@@ -8611,6 +8618,8 @@ function grimnirPlan(p,c){
   const triggered=remaining>=1&&remaining<=4;
   return {draws,triggered,windCount:triggered?p.deck.slice(0,remaining).filter(x=>!isDestructionImmune(x)).length:0};
 }
+// Share the same hand-spell eligibility between the cut-in and the fanfare.
+function hachiwareFanfareSpells(p){return p.hand.filter(x=>x.kind==='spell');}
 function resolveJanuaryFanfare(pi,c){
  const p=G.players[pi];
  const choose=(stage,cards,min=1,max=1,extra={})=>{if(cards.length>=min&&cards.length)beginExcelChoice({owner:pi,actor:pi,source:c.name,stage,ids:cards.map(x=>x.id),min,max:Math.min(max,cards.length),...extra});};
@@ -8620,7 +8629,7 @@ function resolveJanuaryFanfare(pi,c){
      applyNumberChange({source:c.name,value:7,priority:0,cardIds:[c.id]});log(c.name+'：数字7に変化し、場を流します。');flow(pi);G.flowResumeSeat=G.current;
    }return true;
  case 'ハク':choose('hakuReturn',p.grave.filter(x=>isDragon(x)&&Number(originalCard(x).cost)>=2));return true;
- case 'エアリス':p.hand.filter(x=>x.kind==='spell').forEach(x=>{x.cost=0;x.aerithZeroCost=true;});return true;
+ case 'エアリス':[...p.hand,...p.deck].filter(x=>x.kind==='spell').forEach(x=>{x.cost=0;x.aerithZeroCost=true;});return true;
  case 'カンナ':drawCards(p,1);choose('kannaReturn',p.hand.filter(x=>isDragon(x)&&effectiveCost(x,p)===3),0);return true;
  case 'ジンオウガ':choose('zinogreDestroy',p.hand.filter(x=>x.kind==='follower'&&effectiveBP(x)<=2000&&!isDestructionImmune(x)),0);return true;
  case 'ガチャピン':case 'エンダードラゴン':return true;
@@ -8635,7 +8644,7 @@ function resolveJanuaryFanfare(pi,c){
  case 'ミラボレアス':p.fatalisGranted=true;log(p.name+'にミラボレアスの効果を付与しました（重複なし）。');return true;
  case 'ましろ':if(p.hand.length>=3)choose('mashiroCard',p.hand.filter(x=>x.kind==='follower'));return true;
  case 'ハチワレ':{
-   const spells=p.hand.filter(x=>x.kind==='spell');
+   const spells=hachiwareFanfareSpells(p);
    if(spells.length>=5)choose('hachiwareSpells',spells,5,5);return true;
  }
  case 'グリームニル':{
@@ -8736,9 +8745,9 @@ function syncFatalisMusic(){
   const elapsed=Math.max(0,Date.now()-song.startedAt);
   if(elapsed>=FATALIS_BGM_MS)return;
   // On reconnect do not resurrect Fatalis over a newer character theme.
-  const newerThemes=new Set(['佐野万次郎','大魔王ゾーマ','ともだち','アルセウス','ガス人間','竈門炭治郎','江戸川コナン','セーラームーン','後藤ひとり','シキ','リブラ']);
+  const newerThemes=new Set(['佐野万次郎','大魔王ゾーマ','ともだち','アルセウス','ガス人間','竈門炭治郎','江戸川コナン','セーラームーン','後藤ひとり','シキ','リブラ','ましろ']);
   if((G.playEvents||[]).some(e=>e.playedAt>song.startedAt&&newerThemes.has(e.card?.name))||
-    [G.bocchiBgmEvent,G.shikiSong,G.libraSong].some(x=>x?.startedAt>song.startedAt))return;
+    [G.bocchiBgmEvent,G.shikiSong,G.libraSong,G.mashiroBgmEvent].some(x=>x?.startedAt>song.startedAt))return;
   try{startCharacterBgm(FATALIS_BGM_SOURCE,{resumeAt:elapsed/1000});}catch(err){console.warn('Fatalis BGM:',err);}
 }
 function syncFatalisEntry(){
@@ -8837,8 +8846,8 @@ function finishGrimnirEntry(id){
 }
 
 
-// Hachiware's cut-in precedes the existing fanfare even if no spells can be
-// destroyed. Its 2s deadline is independent of playback or image load errors.
+// Hachiware's cut-in precedes the fanfare only when at least five spells
+// remain in hand. Its 2s deadline is independent of playback or image load errors.
 let hachiwareTimer=null,hachiwareTimerId=null,hachiwareMusicHold=null;
 function clearHachiwareEntry(){
   if(hachiwareTimer!==null)clearTimeout(hachiwareTimer);
@@ -8893,5 +8902,87 @@ function finishHachiwareEntry(id){
   delete G.pendingHachiwareEntry;clearHachiwareEntry();locked=false;G.actionLocked=false;
   syncHachiwareMusic();
   if(entry)continueFollowerPlay(e.owner,entry.card,{...e.continuation,hachiwareShown:true});
+  afterAction(e.owner);notifyGameChanged();return true;
+}
+
+// Mashiro: a synchronized eight-second entry, then the same one-shot
+// character BGM lifecycle used for Sano. Only the committed driver resolves.
+const MASHIRO_ENTRY_MS=8000,MASHIRO_BGM_MS=316447;
+const MASHIRO_BGM_SOURCE='./effects4/mashiro-bgm.mp3';
+let mashiroTimer=null,mashiroTimerId=null,mashiroMusicHold=null,lastMashiroBgmId=null;
+function clearMashiroEntry(){
+  if(mashiroTimer!==null)clearTimeout(mashiroTimer);
+  mashiroTimer=null;mashiroTimerId=null;
+  window.stopMashiroVisual?.();
+}
+function resetMashiroEntry(){
+  clearMashiroEntry();
+  mashiroMusicHold?.release?.(false);mashiroMusicHold=null;
+  if(zomaBgmSession?.source===MASHIRO_BGM_SOURCE)cancelZomaBgm();
+  if(G){delete G.pendingMashiroEntry;delete G.mashiroBgmEvent;}
+}
+function queueMashiroEntry(pi,c,continuation){
+  const serial=G.mashiroEntrySerial=(G.mashiroEntrySerial||0)+1;
+  G.pendingMashiroEntry={id:String(G.matchId)+':mashiro:'+serial,owner:pi,driver:activeHumanSeat(),
+    cardId:c.id,continuation,duration:MASHIRO_ENTRY_MS,endsAt:Date.now()+MASHIRO_ENTRY_MS};
+  locked=true;G.actionLocked=true;selected=selectedSpell=previewHandId=null;
+  log('ましろ：登場演出のため試合を8秒間停止します。');
+  closeCardZoom();render();
+}
+function syncMashiroMusic(){
+  const live=G?.pendingMashiroEntry;
+  if(!G||G.winner){
+    if(mashiroMusicHold){mashiroMusicHold.release?.(false);mashiroMusicHold=null;}
+    if(zomaBgmSession?.source===MASHIRO_BGM_SOURCE)cancelZomaBgm();
+    return;
+  }
+  if(live){
+    if(mashiroMusicHold?.id!==live.id){
+      mashiroMusicHold?.release?.(false);
+      mashiroMusicHold={id:live.id,match:G.matchId,release:window.pauseBattleMusicForEntry?.()};
+    }
+    return;
+  }
+  const song=G.mashiroBgmEvent;
+  const hold=mashiroMusicHold;mashiroMusicHold=null;
+  if(hold)hold.release?.(hold.match===G.matchId&&song?.id!==hold.id);
+  if(!song||song.id===lastMashiroBgmId)return;
+  lastMashiroBgmId=song.id;
+  const elapsed=Math.max(0,Date.now()-song.startedAt);
+  if(elapsed>=MASHIRO_BGM_MS)return;
+  // A rejoining client must not restart an old theme over a newer one.
+  const newerThemes=new Set(['佐野万次郎','大魔王ゾーマ','ともだち','アルセウス','ガス人間','竈門炭治郎','江戸川コナン','セーラームーン','後藤ひとり','シキ','リブラ','ミラボレアス']);
+  if((G.playEvents||[]).some(e=>e.playedAt>song.startedAt&&newerThemes.has(e.card?.name))||
+    [G.fatalisBgmEvent,G.bocchiBgmEvent,G.shikiSong,G.libraSong].some(x=>x?.startedAt>song.startedAt))return;
+  try{startCharacterBgm(MASHIRO_BGM_SOURCE,{resumeAt:elapsed/1000});}catch(err){console.warn('Mashiro BGM:',err);}
+}
+function syncMashiroEntry(){
+  const e=G?.pendingMashiroEntry;
+  if(!e||G.winner){clearMashiroEntry();return;}
+  try{window.syncMashiroVisual?.(e);}catch(err){console.warn('Mashiro visual:',err);window.stopMashiroVisual?.();}
+  if(mashiroTimerId===e.id)return;
+  if(mashiroTimer!==null)clearTimeout(mashiroTimer);
+  mashiroTimerId=e.id;
+  const finish=()=>{
+    mashiroTimer=null;
+    if(G?.pendingMashiroEntry?.id!==e.id||G.winner){clearMashiroEntry();return;}
+    if(Date.now()<e.endsAt){mashiroTimer=setTimeout(finish,e.endsAt-Date.now());return;}
+    window.stopMashiroVisual?.();
+    if(onlineMode&&activeHumanSeat()!==e.driver)return;
+    if(!finishMashiroEntry(e.id))mashiroTimer=setTimeout(finish,80);
+  };
+  mashiroTimer=setTimeout(finish,Math.max(0,e.endsAt-Date.now()));
+}
+function finishMashiroEntry(id){
+  const e=G?.pendingMashiroEntry;
+  if(!e||e.id!==id||G.winner||Date.now()<e.endsAt)return false;
+  if(onlineMode&&(activeHumanSeat()!==e.driver||!canOperateEffect(e.driver)||!window.DAISHUGO_ONLINE_ADAPTER?.hasCommittedMashiroEntry?.(id)))return false;
+  const entry=G.field.find(x=>x.player===e.owner&&x.card.id===e.cardId&&x.card.name==='ましろ');
+  delete G.pendingMashiroEntry;clearMashiroEntry();locked=false;G.actionLocked=false;
+  if(entry){
+    G.mashiroBgmEvent={id:e.id,startedAt:Date.now()};
+    syncMashiroMusic();
+    continueFollowerPlay(e.owner,entry.card,{...e.continuation,mashiroShown:true});
+  }else syncMashiroMusic();
   afterAction(e.owner);notifyGameChanged();return true;
 }
