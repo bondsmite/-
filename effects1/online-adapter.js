@@ -407,7 +407,7 @@
     return (
       (resolving && host) ||
       (b.resultPresentation?.active && b.resultPresentation.driver===seat) ||
-      (b.pendingMashiroEntry ? b.pendingMashiroEntry.driver === seat : b.pendingHachiwareEntry ? b.pendingHachiwareEntry.driver === seat : b.pendingGrimnirEntry ? b.pendingGrimnirEntry.driver === seat : b.pendingFatalisEntry ? b.pendingFatalisEntry.driver === seat : b.pendingMarvelEntry ? b.pendingMarvelEntry.driver === seat : b.pendingFrierenEntry ? b.pendingFrierenEntry.driver === seat : b.pendingBocchiEntry ? b.pendingBocchiEntry.driver === seat : b.pendingPantherEntry ? b.pendingPantherEntry.driver === seat : b.pendingInfinityEntry ? b.pendingInfinityEntry.driver === seat : b.pendingMagnetoEntry ? b.pendingMagnetoEntry.driver === seat : b.pendingShikiEntry ? b.pendingShikiEntry.driver === seat : b.pendingConanEntry ? b.pendingConanEntry.driver === seat : b.pendingLemonChains ? b.pendingLemonChains.driver === seat : b.pendingHomuraRewind ? b.pendingHomuraRewind.driver === seat : b.pendingExcelChoice ? b.pendingExcelChoice.owner === seat : b.current === seat) ||
+      (b.pendingPortraitEntry ? b.pendingPortraitEntry.driver === seat : b.pendingMashiroEntry ? b.pendingMashiroEntry.driver === seat : b.pendingHachiwareEntry ? b.pendingHachiwareEntry.driver === seat : b.pendingGrimnirEntry ? b.pendingGrimnirEntry.driver === seat : b.pendingFatalisEntry ? b.pendingFatalisEntry.driver === seat : b.pendingMarvelEntry ? b.pendingMarvelEntry.driver === seat : b.pendingFrierenEntry ? b.pendingFrierenEntry.driver === seat : b.pendingBocchiEntry ? b.pendingBocchiEntry.driver === seat : b.pendingPantherEntry ? b.pendingPantherEntry.driver === seat : b.pendingInfinityEntry ? b.pendingInfinityEntry.driver === seat : b.pendingMagnetoEntry ? b.pendingMagnetoEntry.driver === seat : b.pendingShikiEntry ? b.pendingShikiEntry.driver === seat : b.pendingConanEntry ? b.pendingConanEntry.driver === seat : b.pendingLemonChains ? b.pendingLemonChains.driver === seat : b.pendingHomuraRewind ? b.pendingHomuraRewind.driver === seat : b.pendingExcelChoice ? b.pendingExcelChoice.owner === seat : b.current === seat) ||
       (host && !b.players[b.pendingExcelChoice?.owner ?? b.current].human)
     );
   }
@@ -710,6 +710,7 @@
     resetGrimnirEntry();
     resetHachiwareEntry();
     resetMashiroEntry();
+    resetPortraitEntry();
     stopDeckBuilderBgm(true,false);
     stopGameBgms();
     $("olLeave").classList.add("ol-hidden");
@@ -728,6 +729,7 @@
     status("ルームから退出しました。");
   }
   window.DAISHUGO_ONLINE_ADAPTER = {
+    hasCommittedPortraitEntry(id){return !busy && !!base && JSON.parse(base.state).pendingPortraitEntry?.id===id;},
     hasCommittedMashiroEntry(id){return !busy && !!base && JSON.parse(base.state).pendingMashiroEntry?.id===id;},
     hasCommittedHachiwareEntry(id){return !busy && !!base && JSON.parse(base.state).pendingHachiwareEntry?.id===id;},
     hasCommittedGrimnirEntry(id){return !busy && !!base && JSON.parse(base.state).pendingGrimnirEntry?.id===id;},

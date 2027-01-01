@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": "ec4da13c353672359ff7217cdd1744b3eed2f1ecae5061ac50a2f3d729bcd015",
+  "revision": "a005267dc664711abe6856067496824799fe29fd99acf29c9f56a7e7c8d5c699",
   "files": [
     {
       "path": "effects1/allmight-effect.css",
@@ -104,8 +104,8 @@
     },
     {
       "path": "effects1/game-engine.js",
-      "size": 414581,
-      "sha256": "00d16ad6e859fb926c8c8dcbafba07010bb21bb94c6117bb4d819dc35da2b330"
+      "size": 419657,
+      "sha256": "07258a7144fc22398e0205920ea84c3c1aff56df92830f3fb4df9d2e17eed388"
     },
     {
       "path": "effects1/gas-entry.css",
@@ -249,8 +249,8 @@
     },
     {
       "path": "effects1/online-adapter.js",
-      "size": 27636,
-      "sha256": "51dd5bed1851e80b393dae5d6bd794621a03e2ba7be4020260ad5d2dd38b604d"
+      "size": 27844,
+      "sha256": "a067f540a6e1111a73143375f931a5f005b3c76191e07dbd14ff767daf2bc0e4"
     },
     {
       "path": "effects1/online-animations.js",
@@ -273,9 +273,19 @@
       "sha256": "460a2f7d1a7372c22049e197e47a576fd5e4a6923ebecb117179f34e622043ad"
     },
     {
+      "path": "effects1/portrait-entry.css",
+      "size": 514,
+      "sha256": "efc01ed7b2331b9d9ecfba83a2d51a53055f8a73fc6891decc8a50267e5b7b26"
+    },
+    {
+      "path": "effects1/portrait-entry.js",
+      "size": 2231,
+      "sha256": "9a98f44fb81e56990d70296161d7f215c606caea6b3e6f305217eaa06f83d200"
+    },
+    {
       "path": "effects1/reliable-audio.js",
-      "size": 9645,
-      "sha256": "021605ad4fdb3e283d3b04f755eb037b4171bfe37a4623fef40af3aa6617cb80"
+      "size": 9813,
+      "sha256": "76d2c9651c76e0c3f28dc8973da9c77ca1e095b586980ec0a832586b96ba13ca"
     },
     {
       "path": "effects1/sailor-details.js",
@@ -518,6 +528,21 @@
       "sha256": "e471ec4e8f081cfe785071322a10a0961d78fc37b48dc0af467bdfe832dd69c8"
     },
     {
+      "path": "effects4/aerith-bgm.mp3",
+      "size": 4134443,
+      "sha256": "1b55bbd6634053cc944936d4c96827815120407d92b6cf81f3b5c11057453ff6"
+    },
+    {
+      "path": "effects4/aerith-entry.m4a",
+      "size": 137509,
+      "sha256": "6dab650bdcf2c3ec12b155cd163cecb2b5419990a6f64a8ffab3dd86789afdb7"
+    },
+    {
+      "path": "effects4/aerith-entry.webp",
+      "size": 18796,
+      "sha256": "b1ce783463661ea44a2e4d45cd44d9acaefbbceacc890ef393f64abff82b0bc2"
+    },
+    {
       "path": "effects4/black-panther-entry.mp3",
       "size": 38383,
       "sha256": "8053c386b6d0919f1a089282edb867d76e31d93ad5bded5601b323209d41e32b"
@@ -576,6 +601,16 @@
       "path": "effects4/fatalis-roar.m4a",
       "size": 75099,
       "sha256": "42838ebcdfe78b7829ca75f5da3455379e4acbb11f06a618e2e8142da15a652a"
+    },
+    {
+      "path": "effects4/father-entry.mp3",
+      "size": 74118,
+      "sha256": "ec1432d807c10dc148b720dd833dbe23784fa7a9adacc373078c61524d19aae2"
+    },
+    {
+      "path": "effects4/father-entry.webp",
+      "size": 16914,
+      "sha256": "b568efa25e7768e6ae9907ea0e50bc2dcc58ec8934d028f38350d44866fe9bc6"
     },
     {
       "path": "effects4/frieren-entry.mp3",
@@ -914,8 +949,8 @@
     },
     {
       "path": "index.html",
-      "size": 57054,
-      "sha256": "ebb24e9f47611c8e8c7be2614852454fd24162eb061da04229074d90f71fcddc"
+      "size": 57226,
+      "sha256": "259bae65805b82c3711449a39e3e9d3cef59b076a4348a71a8decfa418fee46c"
     },
     {
       "path": "manifest.webmanifest",
@@ -924,13 +959,13 @@
     },
     {
       "path": "online-mode-4.html",
-      "size": 55131,
-      "sha256": "ef92028f4f1c32940a6232ee8a530c110c9d2eff94b2d6db843bf159a0ad6eda"
+      "size": 55309,
+      "sha256": "8c6b77f896641c755109ec3d67abcb890c351a575db596655de4516df38e2a3d"
     },
     {
       "path": "online-mode.html",
-      "size": 54802,
-      "sha256": "80ae701c5d921f214306c6a08f472cfd65e05707ca9786006d63ac6f6bfd2d0a"
+      "size": 54980,
+      "sha256": "e6f46940b106fdc200098bce304c0a7074c73654e66b9e3d998fa089de89b71b"
     },
     {
       "path": "pwa/app-icon-180.png",

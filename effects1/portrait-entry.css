@@ -1,0 +1,4 @@
+/* The hand-provided illustration is shown without cropping or text overlays. */
+.portrait-entry{position:fixed;inset:0;z-index:1000016;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:auto;touch-action:none;user-select:none;background:rgba(7,12,21,.93)}
+.portrait-entry-image{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+@media(pointer:coarse) and (orientation:portrait){.portrait-entry{position:absolute!important;width:100dvh;height:100dvw}}

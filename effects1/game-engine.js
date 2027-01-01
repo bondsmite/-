@@ -549,6 +549,7 @@ function newGame() {
   resetGrimnirEntry();
   resetHachiwareEntry();
   resetMashiroEntry();
+  resetPortraitEntry();
   clearBocchiEntry(false);
   stopDeckBuilderBgm(true,false);
   clearShikiScene();
@@ -952,7 +953,7 @@ function canPlayBase(c, p, candidateTop=null) {
   return false;
 }
 function render() {
-  if(!G){clearMagnetoEntry();clearInfinityEntry(false);clearPantherEntry(false);clearBocchiEntry(false);clearFrierenEntry();clearMarvelEntry();clearFatalisEntry();clearGrimnirEntry();clearHachiwareEntry();clearMashiroEntry();}
+  if(!G){clearMagnetoEntry();clearInfinityEntry(false);clearPantherEntry(false);clearBocchiEntry(false);clearFrierenEntry();clearMarvelEntry();clearFatalisEntry();clearGrimnirEntry();clearHachiwareEntry();clearMashiroEntry();clearPortraitEntry();}
   syncShikiPresentation();
   syncLibraPresentation();
   if(G?.winner)doomReview();
@@ -961,6 +962,7 @@ function render() {
   syncGrimnirMusic();
   syncHachiwareMusic();
   syncMashiroMusic();
+  syncPortraitMusic();
   syncGameBgmToDecks();
   if (!G) return;
   syncFollowerVoices();
@@ -1235,6 +1237,7 @@ function render() {
   syncGrimnirEntry();
   syncHachiwareEntry();
   syncMashiroEntry();
+  syncPortraitEntry();
   notifyGameChanged();
 }
 let selectedMadokaId = null;
@@ -2059,7 +2062,7 @@ function playCard() {
     (locked || G?.initialLeadPending || window.DAISHUGO_ONLINE_ADAPTER?.busy)
   )
     return;
-  if (!G || G.winner || G.pendingExcelChoice || G.pendingSpellAnnouncement || G.pendingMagnetoEntry || G.pendingInfinityEntry || G.pendingPantherEntry || G.pendingBocchiEntry || G.pendingFrierenEntry || G.pendingMarvelEntry || G.pendingFatalisEntry || G.pendingGrimnirEntry || G.pendingHachiwareEntry || G.pendingMashiroEntry) return;
+  if (!G || G.winner || G.pendingExcelChoice || G.pendingSpellAnnouncement || G.pendingMagnetoEntry || G.pendingInfinityEntry || G.pendingPantherEntry || G.pendingBocchiEntry || G.pendingFrierenEntry || G.pendingMarvelEntry || G.pendingFatalisEntry || G.pendingGrimnirEntry || G.pendingHachiwareEntry || G.pendingMashiroEntry || G.pendingPortraitEntry) return;
   if (sunrakuState) {
     document.getElementById("notice").textContent =
       "サンラクの効果処理中です。選択を完了してください。";
@@ -2242,7 +2245,7 @@ function stopGameBgms() {
   activeGameBgm = 0;
 }
 function playGameBgm(which) {
-  if(G?.pendingFatalisEntry||G?.pendingGrimnirEntry||G?.pendingHachiwareEntry||G?.pendingMashiroEntry||entryBgmPause||deckBuilderIsOpen())return;
+  if(G?.pendingFatalisEntry||G?.pendingGrimnirEntry||G?.pendingHachiwareEntry||G?.pendingMashiroEntry||G?.pendingPortraitEntry||entryBgmPause||deckBuilderIsOpen())return;
   if(G?.shikiResolution || G?.pendingShikiEntry || (G?.pendingExcelChoice?.stage.startsWith('libra') && G.pendingExcelChoice.stage!=='libraSearch'))return;
   if(zomaBgmSession)return;
   if (!gameBgmEnabled) {
@@ -3702,7 +3705,7 @@ function playAllMightEffectSound() {
   }
 }
 function doPlay(pi, idx, spellId = null, effectPlay = false) {
-  if(G.pendingSpellAnnouncement||G.pendingMagnetoEntry||G.pendingInfinityEntry||G.pendingPantherEntry||G.pendingBocchiEntry||G.pendingFrierenEntry||G.pendingMarvelEntry||G.pendingFatalisEntry||G.pendingGrimnirEntry||G.pendingHachiwareEntry||G.pendingMashiroEntry)return false;
+  if(G.pendingSpellAnnouncement||G.pendingMagnetoEntry||G.pendingInfinityEntry||G.pendingPantherEntry||G.pendingBocchiEntry||G.pendingFrierenEntry||G.pendingMarvelEntry||G.pendingFatalisEntry||G.pendingGrimnirEntry||G.pendingHachiwareEntry||G.pendingMashiroEntry||G.pendingPortraitEntry)return false;
   const announcingPlayer=G.players[pi], announcingCard=announcingPlayer?.hand[idx];
   const announcingSpell=announcingPlayer?.hand.find(x=>x.id===spellId);
   if(!announcingCard)return false;
@@ -4004,8 +4007,11 @@ function doPlay(pi, idx, spellId = null, effectPlay = false) {
   }
   return continueFollowerPlay(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay});
 }
-function continueFollowerPlay(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay,pantherShown,frierenShown,marvelShown,fatalisShown,grimnirShown,hachiwareShown,mashiroShown}={}){
+function continueFollowerPlay(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay,pantherShown,frierenShown,marvelShown,fatalisShown,grimnirShown,hachiwareShown,mashiroShown,portraitShown}={}){
   const p=G.players[pi];
+  if(!portraitShown&&(c.name==='エアリス'||c.name==='お父様')){
+    queuePortraitEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay});return true;
+  }
   if(c.name==='ましろ'&&!mashiroShown){
     queueMashiroEntry(pi,c,{allMightBelow,allMightFlowTrigger,buttercupFreeCostAtPlay});return true;
   }
@@ -4610,7 +4616,7 @@ function pass() {
   } else afterAction(activeHumanSeat());
 }
 function doPass(pi) {
-  if(G.pendingMagnetoEntry||G.pendingInfinityEntry||G.pendingPantherEntry||G.pendingBocchiEntry||G.pendingFrierenEntry||G.pendingMarvelEntry||G.pendingFatalisEntry||G.pendingGrimnirEntry||G.pendingHachiwareEntry||G.pendingMashiroEntry)return false;
+  if(G.pendingMagnetoEntry||G.pendingInfinityEntry||G.pendingPantherEntry||G.pendingBocchiEntry||G.pendingFrierenEntry||G.pendingMarvelEntry||G.pendingFatalisEntry||G.pendingGrimnirEntry||G.pendingHachiwareEntry||G.pendingMashiroEntry||G.pendingPortraitEntry)return false;
   let p = G.players[pi];
   if(p.human && G.field.length && G.players.some(x=>x.doomAI) && doomPower(G.field.at(-1).card)>=6){const stats=doomStats(p);stats.highPass=(stats.highPass||0)+1;}
   p.passed = true;
@@ -4628,7 +4634,7 @@ function doPass(pi) {
   return false;
 }
 function flow(flowPlayer) {
-  if(G.pendingBocchiEntry||G.pendingFrierenEntry||G.pendingMarvelEntry||G.pendingFatalisEntry||G.pendingGrimnirEntry||G.pendingHachiwareEntry||G.pendingMashiroEntry)return;
+  if(G.pendingBocchiEntry||G.pendingFrierenEntry||G.pendingMarvelEntry||G.pendingFatalisEntry||G.pendingGrimnirEntry||G.pendingHachiwareEntry||G.pendingMashiroEntry||G.pendingPortraitEntry)return;
   const fairy=G.field.some(e=>e.player===flowPlayer && e.card.name==='ティンカーベル');
   const top=G.field.at(-1);
   const homura=top && top.player===flowPlayer && top.card.name==='暁美ほむら' && !top.card.homuraFlowDecided && !top.card.avaReturn ? top : null;
@@ -6366,6 +6372,7 @@ document.getElementById("returnMenuBtn").addEventListener("click", () => {
   resetGrimnirEntry();
   resetHachiwareEntry();
   resetMashiroEntry();
+  resetPortraitEntry();
   clearBocchiEntry(false);
   stopDeckBuilderBgm(true,false);
   clearShikiScene();
@@ -7641,7 +7648,7 @@ function syncLemonChains(){
 }
 
 function recoverMatchMusic(){
-  if(G?.pendingFatalisEntry||G?.pendingGrimnirEntry||G?.pendingHachiwareEntry||G?.pendingMashiroEntry||entryBgmPause||deckBuilderIsOpen())return;
+  if(G?.pendingFatalisEntry||G?.pendingGrimnirEntry||G?.pendingHachiwareEntry||G?.pendingMashiroEntry||G?.pendingPortraitEntry||entryBgmPause||deckBuilderIsOpen())return;
   if(G?.shikiResolution || G?.pendingShikiEntry || (G?.pendingExcelChoice?.stage.startsWith('libra') && G.pendingExcelChoice.stage!=='libraSearch'))return;
   if(document.hidden || !G || G.winner || !gameBgmEnabled || (!onlineMode && !gameStarted))return;
   const session=zomaBgmSession;
@@ -8745,9 +8752,9 @@ function syncFatalisMusic(){
   const elapsed=Math.max(0,Date.now()-song.startedAt);
   if(elapsed>=FATALIS_BGM_MS)return;
   // On reconnect do not resurrect Fatalis over a newer character theme.
-  const newerThemes=new Set(['佐野万次郎','大魔王ゾーマ','ともだち','アルセウス','ガス人間','竈門炭治郎','江戸川コナン','セーラームーン','後藤ひとり','シキ','リブラ','ましろ']);
+  const newerThemes=new Set(['佐野万次郎','大魔王ゾーマ','ともだち','アルセウス','ガス人間','竈門炭治郎','江戸川コナン','セーラームーン','後藤ひとり','シキ','リブラ','ましろ','エアリス']);
   if((G.playEvents||[]).some(e=>e.playedAt>song.startedAt&&newerThemes.has(e.card?.name))||
-    [G.bocchiBgmEvent,G.shikiSong,G.libraSong,G.mashiroBgmEvent].some(x=>x?.startedAt>song.startedAt))return;
+    [G.bocchiBgmEvent,G.shikiSong,G.libraSong,G.mashiroBgmEvent,G.aerithBgmEvent].some(x=>x?.startedAt>song.startedAt))return;
   try{startCharacterBgm(FATALIS_BGM_SOURCE,{resumeAt:elapsed/1000});}catch(err){console.warn('Fatalis BGM:',err);}
 }
 function syncFatalisEntry(){
@@ -8951,9 +8958,9 @@ function syncMashiroMusic(){
   const elapsed=Math.max(0,Date.now()-song.startedAt);
   if(elapsed>=MASHIRO_BGM_MS)return;
   // A rejoining client must not restart an old theme over a newer one.
-  const newerThemes=new Set(['佐野万次郎','大魔王ゾーマ','ともだち','アルセウス','ガス人間','竈門炭治郎','江戸川コナン','セーラームーン','後藤ひとり','シキ','リブラ','ミラボレアス']);
+  const newerThemes=new Set(['佐野万次郎','大魔王ゾーマ','ともだち','アルセウス','ガス人間','竈門炭治郎','江戸川コナン','セーラームーン','後藤ひとり','シキ','リブラ','ミラボレアス','エアリス']);
   if((G.playEvents||[]).some(e=>e.playedAt>song.startedAt&&newerThemes.has(e.card?.name))||
-    [G.fatalisBgmEvent,G.bocchiBgmEvent,G.shikiSong,G.libraSong].some(x=>x?.startedAt>song.startedAt))return;
+    [G.fatalisBgmEvent,G.bocchiBgmEvent,G.shikiSong,G.libraSong,G.aerithBgmEvent].some(x=>x?.startedAt>song.startedAt))return;
   try{startCharacterBgm(MASHIRO_BGM_SOURCE,{resumeAt:elapsed/1000});}catch(err){console.warn('Mashiro BGM:',err);}
 }
 function syncMashiroEntry(){
@@ -8984,5 +8991,91 @@ function finishMashiroEntry(id){
     syncMashiroMusic();
     continueFollowerPlay(e.owner,entry.card,{...e.continuation,mashiroShown:true});
   }else syncMashiroMusic();
+  afterAction(e.owner);notifyGameChanged();return true;
+}
+
+// Shared portrait cut-ins: the match driver owns the authoritative deadline.
+// Aerith's voice leads to a one-shot character theme; Father resumes the
+// interrupted music without changing either card's existing fanfare.
+const PORTRAIT_ENTRIES=Object.freeze({
+  aerith:{name:'エアリス',duration:6000},
+  father:{name:'お父様',duration:4000}
+});
+const AERITH_BGM_MS=265665,AERITH_BGM_SOURCE='./effects4/aerith-bgm.mp3';
+let portraitTimer=null,portraitTimerId=null,portraitMusicHold=null,lastAerithBgmId=null;
+function clearPortraitEntry(){
+  if(portraitTimer!==null)clearTimeout(portraitTimer);
+  portraitTimer=null;portraitTimerId=null;
+  window.stopPortraitVisual?.();
+}
+function resetPortraitEntry(){
+  clearPortraitEntry();
+  portraitMusicHold?.release?.(false);portraitMusicHold=null;
+  if(zomaBgmSession?.source===AERITH_BGM_SOURCE)cancelZomaBgm();
+  if(G){delete G.pendingPortraitEntry;delete G.aerithBgmEvent;}
+}
+function queuePortraitEntry(pi,c,continuation){
+  const kind=c.name==='エアリス'?'aerith':'father',cfg=PORTRAIT_ENTRIES[kind];
+  const serial=G.portraitEntrySerial=(G.portraitEntrySerial||0)+1;
+  G.pendingPortraitEntry={id:String(G.matchId)+':portrait:'+serial,kind,owner:pi,driver:activeHumanSeat(),
+    cardId:c.id,continuation,duration:cfg.duration,endsAt:Date.now()+cfg.duration};
+  locked=true;G.actionLocked=true;selected=selectedSpell=previewHandId=null;
+  log(cfg.name+'：登場演出のため試合を'+(cfg.duration/1000)+'秒間停止します。');
+  closeCardZoom();render();
+}
+function syncPortraitMusic(){
+  const live=G?.pendingPortraitEntry;
+  if(!G||G.winner){
+    if(portraitMusicHold){portraitMusicHold.release?.(false);portraitMusicHold=null;}
+    if(zomaBgmSession?.source===AERITH_BGM_SOURCE)cancelZomaBgm();
+    return;
+  }
+  if(live){
+    if(portraitMusicHold?.id!==live.id){
+      portraitMusicHold?.release?.(false);
+      portraitMusicHold={id:live.id,match:G.matchId,release:window.pauseBattleMusicForEntry?.()};
+    }
+    return;
+  }
+  const song=G.aerithBgmEvent;
+  const hold=portraitMusicHold;portraitMusicHold=null;
+  // Resume the interrupted music after Father's voice, but replace it for Aerith.
+  if(hold)hold.release?.(hold.match===G.matchId&&song?.id!==hold.id);
+  if(!song||song.id===lastAerithBgmId)return;
+  lastAerithBgmId=song.id;
+  const elapsed=Math.max(0,Date.now()-song.startedAt);
+  if(elapsed>=AERITH_BGM_MS)return;
+  const newerThemes=new Set(['佐野万次郎','大魔王ゾーマ','ともだち','アルセウス','ガス人間','竈門炭治郎','江戸川コナン','セーラームーン','後藤ひとり','シキ','リブラ','ミラボレアス','ましろ']);
+  if((G.playEvents||[]).some(e=>e.playedAt>song.startedAt&&newerThemes.has(e.card?.name))||
+    [G.fatalisBgmEvent,G.bocchiBgmEvent,G.shikiSong,G.libraSong,G.mashiroBgmEvent].some(x=>x?.startedAt>song.startedAt))return;
+  try{startCharacterBgm(AERITH_BGM_SOURCE,{resumeAt:elapsed/1000});}catch(err){console.warn('Aerith BGM:',err);}
+}
+function syncPortraitEntry(){
+  const e=G?.pendingPortraitEntry;
+  if(!e||G.winner){clearPortraitEntry();return;}
+  try{window.syncPortraitVisual?.(e);}catch(err){console.warn('Portrait visual:',err);window.stopPortraitVisual?.();}
+  if(portraitTimerId===e.id)return;
+  if(portraitTimer!==null)clearTimeout(portraitTimer);
+  portraitTimerId=e.id;
+  const finish=()=>{
+    portraitTimer=null;
+    if(G?.pendingPortraitEntry?.id!==e.id||G.winner){clearPortraitEntry();return;}
+    if(Date.now()<e.endsAt){portraitTimer=setTimeout(finish,e.endsAt-Date.now());return;}
+    window.stopPortraitVisual?.();
+    if(onlineMode&&activeHumanSeat()!==e.driver)return;
+    if(!finishPortraitEntry(e.id))portraitTimer=setTimeout(finish,80);
+  };
+  portraitTimer=setTimeout(finish,Math.max(0,e.endsAt-Date.now()));
+}
+function finishPortraitEntry(id){
+  const e=G?.pendingPortraitEntry;
+  if(!e||e.id!==id||G.winner||Date.now()<e.endsAt)return false;
+  if(onlineMode&&(activeHumanSeat()!==e.driver||!canOperateEffect(e.driver)||!window.DAISHUGO_ONLINE_ADAPTER?.hasCommittedPortraitEntry?.(id)))return false;
+  const cfg=PORTRAIT_ENTRIES[e.kind];
+  const entry=G.field.find(x=>x.player===e.owner&&x.card.id===e.cardId&&x.card.name===cfg?.name);
+  delete G.pendingPortraitEntry;clearPortraitEntry();locked=false;G.actionLocked=false;
+  if(entry&&e.kind==='aerith')G.aerithBgmEvent={id:e.id,startedAt:Date.now()};
+  syncPortraitMusic();
+  if(entry)continueFollowerPlay(e.owner,entry.card,{...e.continuation,portraitShown:true});
   afterAction(e.owner);notifyGameChanged();return true;
 }
